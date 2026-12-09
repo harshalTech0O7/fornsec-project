@@ -221,7 +221,7 @@
   justify-content: center;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.94);
+  background: transparent;
   box-shadow: 0 10px 28px rgba(2, 8, 20, 0.24);
   padding: 16px;
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
