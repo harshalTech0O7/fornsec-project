@@ -1,0 +1,800 @@
+/* ==========================================================================
+   FORnSEC Solutions Pvt. Ltd. — Homepage Styles (main.css)
+   Applies to index.html and main.html
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HERO SECTION
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 96px);
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 48px) 0 72px;
+  overflow: hidden;
+  background: var(--gradient-hero);
+}
+
+.hero-circuit-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb-top {
+  width: 560px;
+  height: 560px;
+  top: -120px;
+  right: -120px;
+}
+
+.hero-orb-bottom {
+  width: 420px;
+  height: 420px;
+  bottom: -80px;
+  left: -120px;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-badge {
+  margin-bottom: 24px;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-cyan-bright);
+  box-shadow: 0 0 12px var(--brand-cyan-bright);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.hero-title {
+  margin-bottom: 22px;
+  text-shadow: 0 4px 28px rgba(4, 13, 31, 0.7);
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--text-body);
+  max-width: 610px;
+  margin-bottom: 34px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.not-found-page {
+  position: relative;
+  min-height: min(760px, 100vh);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: calc(var(--nav-height) + 56px) 0 72px;
+  background: var(--gradient-hero);
+}
+
+.not-found-orb {
+  width: 520px;
+  height: 520px;
+  top: 50%;
+  right: -180px;
+  transform: translateY(-50%);
+}
+
+.not-found-content {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+}
+
+.not-found-code {
+  color: rgba(0, 197, 232, 0.18);
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 13rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+}
+
+.not-found-content h1 {
+  margin: 18px 0;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+
+.not-found-content > p:not(.not-found-code) {
+  max-width: 620px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.not-found-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.not-found-footer .footer-brand-p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .not-found-page {
+    min-height: 620px;
+    padding: calc(var(--nav-height) + 40px) 0 56px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-actions .btn {
+    width: 100%;
+  }
+
+  .not-found-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* 3D-Inspired Animated Cybersecurity Shield */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.shield-stage {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 197, 232, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-ring-outer {
+  width: 370px;
+  height: 370px;
+  animation: orbitSpin 24s linear infinite;
+}
+
+.orbit-ring-inner {
+  width: 292px;
+  height: 292px;
+  border-style: solid;
+  border-color: rgba(8, 123, 255, 0.24);
+  animation: orbitSpin 16s linear infinite reverse;
+}
+
+.orbit-node {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-cyan-bright);
+  box-shadow: 0 0 16px var(--brand-cyan-bright);
+  transform: translateX(-50%);
+}
+
+.shield-3d {
+  position: relative;
+  width: 240px;
+  height: 276px;
+  filter: drop-shadow(0 0 36px rgba(0, 197, 232, 0.32));
+  animation: shieldFloat 5s ease-in-out infinite;
+}
+
+.shield-trace-pulse {
+  stroke-dasharray: 8 6;
+  animation: traceFlow 3.5s linear infinite;
+}
+
+/* Floating Digital Telemetry Elements */
+.float-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 20, 40, 0.88);
+  border: 1px solid var(--border-medium);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-cyan-bright);
+  box-shadow: var(--glow-cyan);
+}
+
+.float-chip-1 {
+  top: 22px;
+  left: -10px;
+  animation: chipBob 4.6s ease-in-out infinite;
+}
+
+.float-chip-2 {
+  bottom: 36px;
+  right: -12px;
+  animation: chipBob 5.4s ease-in-out infinite reverse;
+}
+
+.float-chip-3 {
+  bottom: 18px;
+  left: 8px;
+  color: var(--text-primary);
+  border-color: rgba(8, 123, 255, 0.4);
+  animation: chipBob 6s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   STATS BAR
+   -------------------------------------------------------------------------- */
+.stats-strip {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-glass-strong);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 28px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 8px 16px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  color: var(--brand-cyan-bright);
+  line-height: 1.1;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   COMPANY INTRODUCTION (ABOUT OVERVIEW)
+   -------------------------------------------------------------------------- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.intro-panel {
+  position: relative;
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-card), var(--glow-cyan);
+}
+
+.intro-est-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 123, 255, 0.18);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brand-cyan-bright);
+  margin-bottom: 20px;
+}
+
+.intro-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.intro-pillar-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(4, 13, 31, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.intro-pillar-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--brand-cyan-bright);
+  margin-bottom: 4px;
+}
+
+.intro-pillar-box span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.intro-content h2 {
+  margin-bottom: 18px;
+}
+
+.intro-content p + p {
+  margin-top: 14px;
+}
+
+.intro-description {
+  margin-top: 10px;
+}
+
+.cert-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 28px;
+}
+
+/* --------------------------------------------------------------------------
+   SERVICES OVERVIEW
+   -------------------------------------------------------------------------- */
+.service-cat-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 123, 255, 0.14);
+  border: 1px solid var(--border-medium);
+  color: var(--brand-cyan-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: var(--glow-cyan);
+}
+
+.service-cat-tag {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-cyan);
+  margin-bottom: 6px;
+}
+
+.service-cat-card h3 {
+  margin-bottom: 10px;
+}
+
+.service-cat-desc {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.service-sub-list {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.service-sub-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.service-sub-list li::before {
+  content: '▹';
+  color: var(--brand-cyan);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCTS OVERVIEW
+   -------------------------------------------------------------------------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.product-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.product-tagline {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand-teal);
+  margin-bottom: 12px;
+}
+
+.product-desc {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex: 1;
+  align-content: flex-start;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   WHY CHOOSE FORnSEC
+   -------------------------------------------------------------------------- */
+.why-card {
+  text-align: center;
+  padding: 36px 24px;
+}
+
+.why-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.why-card h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   ACADEMIC & TRAINING OVERVIEW
+   -------------------------------------------------------------------------- */
+.training-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.training-pill {
+  text-align: center;
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(4, 13, 31, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.training-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--brand-cyan-bright);
+  margin-bottom: 4px;
+}
+
+.training-pill span {
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.course-card h3 {
+  margin: 14px 0 10px;
+}
+
+.course-card p {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.books-strip {
+  margin-top: 40px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: rgba(4, 13, 31, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.books-strip p {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   CLIENT SHOWCASE
+   -------------------------------------------------------------------------- */
+.client-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.client-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.client-showcase-action {
+  text-align: center;
+}
+
+.client-logo-card {
+  min-height: 76px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.client-logo-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-medium);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.client-logo-card img {
+  max-height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   CONSULTATION CTA
+   -------------------------------------------------------------------------- */
+.cta-box {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(10, 31, 68, 0.86) 0%, rgba(3, 25, 60, 0.92) 100%);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-card), var(--glow-blue);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.cta-box p {
+  margin-top: 14px;
+  color: var(--text-body);
+}
+
+.cta-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES & RESPONSIVE ADJUSTMENTS
+   -------------------------------------------------------------------------- */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes shieldFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes chipBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes traceFlow {
+  to { stroke-dashoffset: -28; }
+}
+
+@media (max-width: 1100px) {
+  .hero-grid,
+  .intro-grid,
+  .cta-box {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 340px;
+  }
+
+  .stats-grid,
+  .training-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .client-logos-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 32px) 0 56px;
+  }
+
+  .shield-stage {
+    width: 300px;
+    height: 300px;
+  }
+
+  .orbit-ring-outer {
+    width: 290px;
+    height: 290px;
+  }
+
+  .orbit-ring-inner {
+    width: 226px;
+    height: 226px;
+  }
+
+  .shield-3d {
+    width: 190px;
+    height: 220px;
+  }
+
+  .float-chip-1 { top: 8px; left: 0; }
+  .float-chip-2 { bottom: 16px; right: 0; }
+  .float-chip-3 { display: none; }
+
+  .stats-grid,
+  .training-highlights,
+  .intro-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px 8px;
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+
+  .client-logos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cta-box {
+    padding: 36px 24px;
+  }
+}

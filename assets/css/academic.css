@@ -1,0 +1,756 @@
+/* FORnSEC Academic & Training page */
+
+.academic-hero {
+  position: relative;
+  min-height: 620px;
+  padding: calc(var(--nav-height) + 72px) 0 72px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--gradient-hero);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.academic-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 197, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 197, 232, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to right, black, transparent 78%);
+}
+
+.academic-orb-one {
+  width: 440px;
+  height: 440px;
+  top: -180px;
+  right: -120px;
+}
+
+.academic-orb-two {
+  width: 320px;
+  height: 320px;
+  left: -190px;
+  bottom: -170px;
+}
+
+.academic-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  align-items: center;
+  gap: 50px;
+}
+
+.academic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border-medium);
+  background: rgba(0, 197, 232, 0.08);
+  color: var(--brand-cyan-bright);
+  border-radius: var(--radius-pill);
+  padding: 8px 13px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.academic-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 12px var(--brand-cyan);
+}
+
+.academic-hero-copy h1 {
+  max-width: 760px;
+  margin: 18px 0 20px;
+}
+
+.academic-hero-copy p {
+  max-width: 660px;
+  font-size: 1.125rem;
+}
+
+.text-gradient-cyan {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.academic-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.academic-visual {
+  position: relative;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 197, 232, 0.12), transparent 42%),
+    rgba(7, 20, 40, 0.72);
+  box-shadow: var(--shadow-card), var(--glow-blue);
+  overflow: hidden;
+}
+
+.academic-visual svg {
+  width: 100%;
+  max-height: 440px;
+}
+
+.visual-node {
+  transform-origin: center;
+  animation: nodePulse 2.8s ease-in-out infinite;
+}
+
+.node-two { animation-delay: 0.7s; }
+.node-three { animation-delay: 1.4s; }
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.78); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.academic-intro,
+.learning-section,
+.resources-section {
+  background: var(--bg-navy);
+}
+
+.academic-intro-grid,
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 64px;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 14px;
+  color: var(--brand-cyan);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.academic-intro-copy h2,
+.benefits-copy h2 {
+  margin-bottom: 20px;
+}
+
+.academic-intro-copy p {
+  max-width: 620px;
+}
+
+.training-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.training-stat {
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-card);
+  padding: 22px;
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.training-stat:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-medium);
+}
+
+.training-stat strong {
+  color: var(--brand-cyan-bright);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.training-stat span {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.training-overview,
+.benefits-section,
+.consultation-section {
+  background: var(--bg-abyss);
+}
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-header p {
+  max-width: 650px;
+  margin: 14px auto 0;
+  color: var(--text-muted);
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.program-card {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-card);
+  padding: 26px;
+  overflow: hidden;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.program-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.program-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-card), var(--glow-cyan);
+}
+
+.program-card:hover::before {
+  transform: scaleX(1);
+}
+
+.program-index {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+}
+
+.program-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background: rgba(0, 197, 232, 0.08);
+  margin-bottom: 24px;
+}
+
+.program-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke: var(--brand-cyan);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.program-category {
+  color: var(--brand-cyan);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.program-card h3 {
+  margin: 9px 0 12px;
+  min-height: 62px;
+  font-size: 1.12rem;
+}
+
+.program-card p {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.program-card a {
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--brand-cyan);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.courses-section {
+  background: var(--gradient-section-alt);
+}
+
+.course-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.course-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 240px;
+  gap: 28px;
+  align-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-card);
+  padding: 34px;
+  scroll-margin-top: 100px;
+}
+
+.course-detail-number {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-medium);
+  border-radius: 50%;
+  color: var(--brand-cyan);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+}
+
+.course-badge {
+  display: inline-flex;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-pill);
+  background: rgba(0, 197, 232, 0.07);
+  color: var(--brand-cyan);
+  padding: 5px 10px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-detail-copy h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.course-detail-copy > p {
+  max-width: 720px;
+  color: var(--text-muted);
+}
+
+.course-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.course-topics li {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(4, 13, 31, 0.58);
+  color: var(--text-primary);
+  padding: 7px 10px;
+  font-size: 0.8125rem;
+}
+
+.course-detail-panel {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 28px;
+}
+
+.course-detail-panel > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.course-detail-panel strong {
+  margin: 3px 0 14px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+}
+
+.course-detail-panel .btn {
+  margin-top: 8px;
+  width: 100%;
+  font-size: 0.8rem;
+  padding-inline: 12px;
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.learning-card {
+  min-height: 240px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--gradient-card);
+  padding: 26px;
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.learning-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-medium);
+}
+
+.learning-card span {
+  display: block;
+  margin-bottom: 48px;
+  color: var(--brand-cyan);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+}
+
+.learning-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.learning-card p {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.benefits-list {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.benefits-list div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 0;
+}
+
+.benefits-list strong {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.benefits-list p {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.resources-section {
+  background: var(--bg-navy);
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resource-card {
+  min-height: 320px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+}
+
+.resource-type {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: var(--brand-cyan);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.resource-card h3 {
+  margin-bottom: 10px;
+}
+
+.resource-card p {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.book-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-links a {
+  display: block;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 8px 0;
+  font-size: 0.9375rem;
+  transition: color var(--transition-fast), padding var(--transition-fast);
+}
+
+.book-links a:hover {
+  color: var(--brand-cyan);
+  padding-left: 5px;
+}
+
+.enquiry-section {
+  padding-bottom: 48px;
+  background: var(--bg-abyss);
+}
+
+.enquiry-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.65fr);
+  align-items: center;
+  gap: 40px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 50%, rgba(0, 197, 232, 0.12), transparent 28%),
+    var(--gradient-card);
+  box-shadow: var(--glow-blue);
+  padding: 40px;
+}
+
+.enquiry-panel h2 {
+  margin-bottom: 10px;
+}
+
+.enquiry-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.enquiry-options a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 197, 232, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.enquiry-options a:hover {
+  background: rgba(0, 197, 232, 0.14);
+  color: var(--brand-cyan-bright);
+  transform: translateY(-2px);
+}
+
+.consultation-section {
+  padding-top: 48px;
+}
+
+.consultation-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 50%, rgba(0, 197, 232, 0.12), transparent 28%),
+    var(--gradient-card);
+  box-shadow: var(--glow-blue);
+  padding: 44px;
+}
+
+.consultation-cta h2 {
+  margin-bottom: 10px;
+}
+
+.consultation-cta p {
+  max-width: 660px;
+}
+
+.consultation-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .academic-hero-grid,
+  .academic-intro-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-visual {
+    max-width: 680px;
+  }
+
+  .program-grid,
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-detail {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .course-detail-panel {
+    grid-column: 2;
+    min-height: auto;
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+    padding: 20px 0 0;
+  }
+
+  .enquiry-panel,
+  .consultation-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .enquiry-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .academic-hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 48px) 0 56px;
+  }
+
+  .academic-hero-grid {
+    gap: 34px;
+  }
+
+  .academic-hero-copy h1 {
+    font-size: 2.25rem;
+  }
+
+  .academic-hero-copy p {
+    font-size: 1rem;
+  }
+
+  .academic-hero-actions,
+  .consultation-actions {
+    width: 100%;
+  }
+
+  .academic-hero-actions .btn,
+  .consultation-actions .btn {
+    width: 100%;
+  }
+
+  .academic-intro-grid,
+  .benefits-grid {
+    gap: 38px;
+  }
+
+  .training-stat-grid,
+  .program-grid,
+  .learning-grid,
+  .resources-grid,
+  .enquiry-options {
+    grid-template-columns: 1fr;
+  }
+
+  .training-stat {
+    min-height: 132px;
+  }
+
+  .program-card {
+    min-height: 330px;
+  }
+
+  .course-detail {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .course-detail-number {
+    width: 48px;
+    height: 48px;
+  }
+
+  .course-detail-panel {
+    grid-column: 1;
+  }
+
+  .learning-card {
+    min-height: 210px;
+  }
+
+  .learning-card span {
+    margin-bottom: 28px;
+  }
+
+  .benefits-list div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .resource-card {
+    min-height: auto;
+  }
+
+  .enquiry-section {
+    padding-bottom: 24px;
+  }
+
+  .enquiry-panel,
+  .consultation-cta {
+    padding: 28px 20px;
+  }
+
+  .consultation-section {
+    padding-top: 24px;
+  }
+}
