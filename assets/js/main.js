@@ -6,6 +6,9 @@ import { initNavigation } from './navigation.js';
 import { initAnimations } from './animations.js';
 import { initScrollEffects } from './scroll-effects.js';
 import { initForms } from './forms.js';
+import { initCookieConsent } from './cookie-consent.js';
+import { initCertificateViewer } from './certificate-viewer.js';
+import { initLogoContrast } from './logo-contrast.js';
 
 function initClientLogoFallbacks() {
   document.querySelectorAll('.client-logo-card img').forEach((img) => {
@@ -21,5 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollEffects();
   initNavigation();
   initClientLogoFallbacks();
+  initLogoContrast();
   initForms();
+  initCookieConsent();
+  initCertificateViewer();
 });

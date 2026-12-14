@@ -172,6 +172,46 @@
   overflow-wrap: anywhere;
 }
 
+/* Certificate cards (open the certificate popup) */
+.cert-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  border-color: var(--brand-cyan);
+}
+
+.cert-card .cert-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-cyan);
+}
+
+.cert-card .cert-card-cta::after {
+  content: '\2192';
+  transition: transform var(--transition-fast);
+}
+
+.cert-card:hover .cert-card-cta {
+  color: var(--brand-cyan-bright);
+}
+
+.cert-card:hover .cert-card-cta::after {
+  transform: translateX(4px);
+}
+
 .data-protection-label {
   margin-bottom: 12px;
   color: var(--brand-cyan);

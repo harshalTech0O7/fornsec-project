@@ -472,14 +472,13 @@
 
 .sector-groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 28px;
 }
 
 .sector-group {
   min-width: 0;
-  padding: 16px;
+  padding: 28px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--gradient-card);
@@ -487,38 +486,39 @@
 }
 
 .sector-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  margin: 0 0 14px;
-  padding: 9px 12px;
+  margin: 0 0 22px;
+  padding: 9px 24px;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, var(--bg-navy), var(--brand-blue-deep));
   color: var(--brand-cyan-bright);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-align: center;
   text-transform: uppercase;
 }
 
 .sector-logo-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 16px;
 }
 
+/* Transparent tiles; logo-contrast.js adapts each logo to the dark page */
 .sector-logo {
   min-width: 0;
-  min-height: 100px;
+  aspect-ratio: 16 / 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  border: 1px solid var(--border-medium);
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   background: transparent;
 }
@@ -526,8 +526,18 @@
 .sector-logo img {
   display: block;
   width: 100%;
-  height: 72px;
+  height: 100%;
+  max-height: 80px;
   object-fit: contain;
+}
+
+html.logo-adapt .sector-logo img {
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+html.logo-adapt .sector-logo img.is-ready {
+  opacity: 1;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -542,14 +552,32 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .sector-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 768px) {
+  .sector-group {
+    padding: 20px 16px;
+  }
+
+  .sector-title {
+    display: flex;
+    margin-bottom: 16px;
+  }
+
+  .sector-logo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .sector-logo {
+    padding: 12px;
+  }
+
+  .sector-logo img {
+    max-height: 64px;
   }
 }
 
-@media (max-width: 700px) {
-  .sector-groups {
-    grid-template-columns: 1fr;
+@media (max-width: 380px) {
+  .sector-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
