@@ -21,30 +21,6 @@
   right: -120px;
 }
 
-.breadcrumb {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-
-.breadcrumb a:hover {
-  color: var(--brand-cyan);
-}
-
-.breadcrumb-current {
-  color: var(--brand-cyan-bright);
-}
-
 .services-hero-content {
   position: relative;
   z-index: 2;

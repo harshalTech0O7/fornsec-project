@@ -119,7 +119,7 @@
 
 .identity-details {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .identity-details div {
@@ -151,6 +151,55 @@
 
 .about-intro {
   background: var(--bg-navy);
+}
+
+.data-protection-section {
+  background: var(--gradient-section-alt);
+}
+
+.data-protection-grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.data-protection-card {
+  min-width: 0;
+}
+
+.data-protection-card > strong {
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.data-protection-label {
+  margin-bottom: 12px;
+  color: var(--brand-cyan);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.data-protection-expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.data-protection-expertise h3 {
+  margin-bottom: 10px;
+}
+
+.data-protection-expertise p {
+  color: var(--text-muted);
+}
+
+.data-protection-expertise .expertise-list {
+  margin-top: 0;
 }
 
 .about-intro-grid,
@@ -500,7 +549,8 @@
   .about-intro-grid,
   .background-grid,
   .expertise-grid,
-  .team-grid {
+  .team-grid,
+  .data-protection-expertise {
     grid-template-columns: 1fr;
   }
 
