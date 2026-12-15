@@ -2,8 +2,8 @@
 
 .about-hero {
   position: relative;
-  min-height: 620px;
-  padding: calc(var(--nav-height) + 72px) 0 72px;
+  min-height: 0;
+  padding: calc(var(--nav-height) + 40px) 0 48px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -123,7 +123,7 @@
 }
 
 .identity-details div {
-  min-height: 112px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -170,6 +170,46 @@
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+/* Certificate cards (open the certificate popup) */
+.cert-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  border-color: var(--brand-cyan);
+}
+
+.cert-card .cert-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-cyan);
+}
+
+.cert-card .cert-card-cta::after {
+  content: '\2192';
+  transition: transform var(--transition-fast);
+}
+
+.cert-card:hover .cert-card-cta {
+  color: var(--brand-cyan-bright);
+}
+
+.cert-card:hover .cert-card-cta::after {
+  transform: translateX(4px);
 }
 
 .data-protection-label {
@@ -243,7 +283,7 @@
 }
 
 .proof-card {
-  min-height: 168px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -321,7 +361,7 @@
 
 .section-header {
   max-width: 720px;
-  margin: 0 auto 48px;
+  margin: 0 auto 36px;
   text-align: center;
 }
 
@@ -390,7 +430,7 @@
 }
 
 .value-card {
-  min-height: 270px;
+  min-height: 0;
   padding: 28px;
 }
 
@@ -451,7 +491,7 @@
 }
 
 .team-focus div {
-  min-height: 158px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -483,7 +523,7 @@
 }
 
 .capability-card {
-  min-height: 285px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 28px;
@@ -635,7 +675,7 @@
   }
 
   .proof-card {
-    min-height: 132px;
+    min-height: 0;
   }
 
   .timeline-item {
@@ -645,7 +685,7 @@
 
   .value-card,
   .capability-card {
-    min-height: 220px;
+    min-height: 0;
   }
 
   .consultation-section {
