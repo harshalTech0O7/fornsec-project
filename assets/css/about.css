@@ -2,8 +2,8 @@
 
 .about-hero {
   position: relative;
-  min-height: 620px;
-  padding: calc(var(--nav-height) + 72px) 0 72px;
+  min-height: 0;
+  padding: calc(var(--nav-height) + 40px) 0 48px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -123,7 +123,7 @@
 }
 
 .identity-details div {
-  min-height: 112px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -283,7 +283,7 @@
 }
 
 .proof-card {
-  min-height: 168px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -361,7 +361,7 @@
 
 .section-header {
   max-width: 720px;
-  margin: 0 auto 48px;
+  margin: 0 auto 36px;
   text-align: center;
 }
 
@@ -430,7 +430,7 @@
 }
 
 .value-card {
-  min-height: 270px;
+  min-height: 0;
   padding: 28px;
 }
 
@@ -491,7 +491,7 @@
 }
 
 .team-focus div {
-  min-height: 158px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -523,7 +523,7 @@
 }
 
 .capability-card {
-  min-height: 285px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 28px;
@@ -675,7 +675,7 @@
   }
 
   .proof-card {
-    min-height: 132px;
+    min-height: 0;
   }
 
   .timeline-item {
@@ -685,7 +685,7 @@
 
   .value-card,
   .capability-card {
-    min-height: 220px;
+    min-height: 0;
   }
 
   .consultation-section {

@@ -1,5 +1,5 @@
 /* Consultation form validation and provider submission handler */
-import { validateConsultationForm } from './validation.js';
+import { validateConsultationForm } from './validation.js?v=20261215f';
 
 export function initForms() {
   const form = document.querySelector('#consultation-form');

@@ -2,8 +2,8 @@
 
 .academic-hero {
   position: relative;
-  min-height: 620px;
-  padding: calc(var(--nav-height) + 72px) 0 72px;
+  min-height: 0;
+  padding: calc(var(--nav-height) + 40px) 0 48px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -164,7 +164,7 @@
 }
 
 .training-stat {
-  min-height: 158px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -201,7 +201,7 @@
 
 .section-header {
   max-width: 720px;
-  margin: 0 auto 48px;
+  margin: 0 auto 36px;
   text-align: center;
 }
 
@@ -219,7 +219,7 @@
 
 .program-card {
   position: relative;
-  min-height: 390px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-subtle);
@@ -425,7 +425,7 @@
 }
 
 .learning-card {
-  min-height: 240px;
+  min-height: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--gradient-card);
@@ -490,7 +490,7 @@
 }
 
 .resource-card {
-  min-height: 320px;
+  min-height: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--gradient-card);
@@ -703,11 +703,11 @@
   }
 
   .training-stat {
-    min-height: 132px;
+    min-height: 0;
   }
 
   .program-card {
-    min-height: 330px;
+    min-height: 0;
   }
 
   .course-detail {
@@ -725,7 +725,7 @@
   }
 
   .learning-card {
-    min-height: 210px;
+    min-height: 0;
   }
 
   .learning-card span {

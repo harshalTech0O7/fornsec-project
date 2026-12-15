@@ -8,7 +8,7 @@
    -------------------------------------------------------------------------- */
 .services-hero {
   position: relative;
-  padding: calc(var(--nav-height) + 48px) 0 64px;
+  padding: calc(var(--nav-height) + 32px) 0 44px;
   background: var(--gradient-hero);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -24,11 +24,12 @@
 .services-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 820px;
+  max-width: 1120px;
 }
 
 .services-hero-content h1 {
-  margin: 16px 0 18px;
+  margin: 14px 0 16px;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
 }
 
 .services-hero-content p {
@@ -75,8 +76,8 @@
    -------------------------------------------------------------------------- */
 .intro-summary-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .domain-summary-card {
@@ -85,8 +86,9 @@
   gap: 10px;
 }
 
+.domain-summary-card h2,
 .domain-summary-card h3 {
-  font-size: 1.1875rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
 }
 
 .domain-summary-card p {
@@ -321,4 +323,128 @@
   .services-cta-box {
     padding: 32px 24px;
   }
+}
+
+/* --------------------------------------------------------------------------
+   ADDITIONAL CYBER SECURITY SERVICES (cloud, performance, BCP & DR)
+   -------------------------------------------------------------------------- */
+.service-grid-more {
+  margin-top: 28px;
+}
+
+.chip-more {
+  border-style: dashed;
+  color: var(--brand-cyan);
+}
+
+.service-detail-card .details-more-btn {
+  margin: auto 0 16px;
+}
+
+.service-detail-card .details-more-btn ~ .service-card-footer {
+  margin-top: 0;
+}
+
+.service-grid-more .service-scope-list {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.service-grid-more .service-card-footer .btn {
+  flex: 1 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   CLICKABLE DOMAIN CARDS (whole card jumps to its domain section)
+   -------------------------------------------------------------------------- */
+a.domain-summary-card {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  gap: 10px;
+}
+
+a.domain-summary-card p {
+  flex: 1;
+}
+
+.domain-summary-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.domain-summary-count {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.domain-summary-link {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-cyan);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+a.domain-summary-card:hover,
+a.domain-summary-card:focus-visible {
+  border-color: var(--brand-cyan);
+  box-shadow: var(--shadow-card), var(--glow-cyan);
+}
+
+a.domain-summary-card:hover .domain-summary-link,
+a.domain-summary-card:focus-visible .domain-summary-link {
+  color: var(--brand-cyan-bright);
+  transform: translateX(4px);
+}
+
+.service-grid-it {
+  margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .intro-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Equal title block so every domain description starts on the same line */
+a.domain-summary-card h2 {
+  min-height: 2.5em;
+  display: flex;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+/* Six shortcut pills fit one row on desktop */
+@media (min-width: 1200px) {
+  .domain-jump-bar {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .domain-pill {
+    padding: 9px 14px;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
+/* Card buttons always sit on the bottom edge so every row lines up */
+.service-detail-card .service-card-footer {
+  margin-top: auto;
 }
