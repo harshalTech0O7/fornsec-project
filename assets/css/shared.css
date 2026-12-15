@@ -872,6 +872,71 @@ body.nav-menu-open {
   box-shadow: 0 10px 36px rgba(32, 204, 107, 0.58);
 }
 
+/* Floating Back to Top Action Button */
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 98px;
+  z-index: 951;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(0, 197, 232, 0.48);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-cyan));
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glow-cyan);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity var(--transition-base), visibility var(--transition-base),
+    transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  box-shadow: 0 10px 34px rgba(0, 197, 232, 0.46);
+  transform: translateY(-4px);
+}
+
+.back-to-top::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-abyss);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(8px, -50%);
+  transition: opacity var(--transition-fast), visibility var(--transition-fast),
+    transform var(--transition-fast);
+  pointer-events: none;
+}
+
+.back-to-top:hover::after,
+.back-to-top:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
 /* --------------------------------------------------------------------------
    8. CARDS & BADGES
    -------------------------------------------------------------------------- */
@@ -1257,6 +1322,17 @@ html.motion-enabled .reveal {
     right: 20px;
     width: 52px;
     height: 52px;
+  }
+
+  .back-to-top {
+    right: 20px;
+    bottom: 84px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .back-to-top::after {
+    display: none;
   }
 }
 

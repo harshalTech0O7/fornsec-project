@@ -2,6 +2,7 @@
 export function initScrollEffects() {
   const revealElements = document.querySelectorAll('.reveal');
   const nav = document.querySelector('.site-nav');
+  const backToTopButton = document.querySelector('.back-to-top');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const revealGroups = new Map();
@@ -39,6 +40,26 @@ export function initScrollEffects() {
       console.error('Scroll reveal could not initialize; showing content without animation.', error);
       revealElements.forEach((element) => element.classList.add('visible'));
     }
+  }
+
+  if (backToTopButton) {
+    let backToTopQueued = false;
+    const updateBackToTop = () => {
+      backToTopButton.classList.toggle('is-visible', window.scrollY > 300);
+      backToTopQueued = false;
+    };
+    const onBackToTopScroll = () => {
+      if (backToTopQueued) return;
+      backToTopQueued = true;
+      window.requestAnimationFrame(updateBackToTop);
+    };
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    updateBackToTop();
+    window.addEventListener('scroll', onBackToTopScroll, { passive: true });
   }
 
   if (!nav) return;
