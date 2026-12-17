@@ -1,0 +1,17 @@
+{
+  "name": "FORnSEC Solutions Pvt. Ltd.",
+  "short_name": "FORnSEC",
+  "description": "India's premier cyber forensic, cybersecurity, and GRC compliance firm.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040D1F",
+  "theme_color": "#00D4FF",
+  "icons": [
+    {
+      "src": "assets/images/fornsec-logo-optimized.png",
+      "sizes": "512x172",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
