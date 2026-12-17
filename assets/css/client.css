@@ -531,6 +531,40 @@
   object-fit: contain;
 }
 
+/* Preserve the supplied Maharashtra Police mark and keep it legible on the dark showcase. */
+.sector-logo.client-logo-hover {
+  position: relative;
+  overflow: hidden;
+  background: #f7f8fb;
+  border-color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+}
+
+.client-logo-hover::after {
+  content: attr(data-company) "\A Services Provided\A " attr(data-services);
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(4, 24, 53, 0.97), rgba(0, 91, 149, 0.97));
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+  white-space: pre-line;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.client-logo-hover:hover::after,
+.client-logo-hover:focus-within::after {
+  opacity: 1;
+}
+
 html.logo-adapt .sector-logo img {
   opacity: 0;
   transition: opacity var(--transition-base);

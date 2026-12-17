@@ -37,7 +37,9 @@ function build() {
       <footer class="details-modal-footer"></footer>
     </div>`;
   root.addEventListener('click', (event) => {
-    if (event.target.closest('[data-details-action="close"]')) close();
+    // Close on the close button or backdrop, and on a link to another part of
+    // the page so the page can scroll to it.
+    if (event.target.closest('[data-details-action="close"], .details-modal-body a[href^="#"]')) close();
   });
   root.addEventListener('keydown', onKeydown);
   document.body.appendChild(root);

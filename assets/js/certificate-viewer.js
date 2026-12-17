@@ -13,7 +13,6 @@ const CERTIFICATES = {
     issued: '9 December 2026',
     expires: '8 December 2029',
     image: 'assets/certificates/gdpr-certificate.jpg',
-    pdf: 'assets/certificates/gdpr-certificate.pdf',
   },
   iso27001: {
     label: 'ISO certification',
@@ -24,7 +23,6 @@ const CERTIFICATES = {
     issued: '12 November 2025',
     expires: '11 November 2028',
     image: 'assets/certificates/iso27001-certificate.jpg',
-    pdf: 'assets/certificates/iso27001-certificate.pdf',
   },
   iso22301: {
     label: 'ISO certification',
@@ -35,7 +33,6 @@ const CERTIFICATES = {
     issued: '9 December 2026',
     expires: '8 December 2029',
     image: 'assets/certificates/iso22301-certificate.jpg',
-    pdf: 'assets/certificates/iso22301-certificate.pdf',
   },
 };
 
@@ -45,8 +42,6 @@ const ICON_PREV =
   '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
 const ICON_NEXT =
   '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-const ICON_DOWNLOAD =
-  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
 const ICON_ZOOM =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>';
 
@@ -91,7 +86,6 @@ function build() {
         </dl>
         <div class="cert-actions">
           <a class="btn btn-outline btn-sm cert-open" target="_blank" rel="noopener">${ICON_ZOOM}<span>Full size</span></a>
-          <a class="btn btn-primary btn-sm cert-download" download>${ICON_DOWNLOAD}<span>Download PDF</span></a>
         </div>
       </footer>
     </div>`;
@@ -130,10 +124,6 @@ function show(id) {
   img.src = cert.image;
 
   el('.cert-open').href = cert.image;
-  const download = el('.cert-download');
-  download.href = cert.pdf;
-  download.setAttribute('download', `FORnSEC-${cert.title.replace(/[^A-Za-z0-9]+/g, '-')}-Certificate.pdf`);
-
   const multiple = order.length > 1;
   el('.cert-prev').hidden = !multiple;
   el('.cert-next').hidden = !multiple;
