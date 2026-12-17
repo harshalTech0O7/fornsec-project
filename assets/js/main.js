@@ -7,7 +7,7 @@ import { initAnimations } from './animations.js?v=20261216c';
 import { initScrollEffects } from './scroll-effects.js?v=20261216c';
 import { initForms } from './forms.js?v=20261216c';
 import { initCookieConsent } from './cookie-consent.js?v=20261216c';
-import { initCertificateViewer } from './certificate-viewer.js?v=20261216c';
+import { initCertificateViewer } from './certificate-viewer.js?v=20261217a';
 import { initLogoContrast } from './logo-contrast.js?v=20261216c';
 import { initDetailsModal } from './details-modal.js?v=20261216c';
 

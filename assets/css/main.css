@@ -826,3 +826,14 @@
     padding: 36px 24px;
   }
 }
+
+/* Keep all four service domains in an even, readable two-by-two grid. */
+.service-domains-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  .service-domains-grid {
+    grid-template-columns: 1fr;
+  }
+}
