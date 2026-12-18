@@ -1,0 +1,110 @@
+/* ==========================================================================
+   FORnSEC — Client Card Hover Message
+   Displays the organization name and Services Provided directly below the
+   hovered or focused logo card without obscuring the logo itself.
+   ========================================================================== */
+
+let statusBar = null;
+let activeCard = null;
+
+function createStatusBar() {
+  const bar = document.createElement('div');
+  bar.className = 'client-hover-status';
+  bar.setAttribute('role', 'status');
+  bar.setAttribute('aria-live', 'polite');
+  bar.setAttribute('aria-hidden', 'true');
+
+  const companyEl = document.createElement('div');
+  companyEl.className = 'client-hover-company';
+
+  const serviceRowEl = document.createElement('div');
+  serviceRowEl.className = 'client-hover-service-row';
+
+  const labelEl = document.createElement('span');
+  labelEl.className = 'client-hover-label';
+  labelEl.textContent = 'Services Provided: ';
+
+  const servicesEl = document.createElement('span');
+  servicesEl.className = 'client-hover-services';
+
+  serviceRowEl.append(labelEl, servicesEl);
+  bar.append(companyEl, serviceRowEl);
+  document.body.appendChild(bar);
+  return { bar, companyEl, serviceRowEl, servicesEl };
+}
+
+function positionStatus(ui, card) {
+  const rect = card.getBoundingClientRect();
+  const margin = 12;
+  const gap = 8;
+  const tipWidth = ui.bar.offsetWidth;
+  const tipHeight = ui.bar.offsetHeight;
+
+  const centeredLeft = rect.left + (rect.width - tipWidth) / 2;
+  const maxLeft = Math.max(margin, window.innerWidth - tipWidth - margin);
+  const left = Math.min(Math.max(margin, centeredLeft), maxLeft);
+
+  let top = rect.bottom + gap;
+  if (top + tipHeight > window.innerHeight - margin && rect.top - tipHeight - gap >= margin) {
+    top = rect.top - tipHeight - gap;
+  }
+
+  ui.bar.style.left = `${Math.round(left)}px`;
+  ui.bar.style.top = `${Math.round(top)}px`;
+}
+
+function showStatus(ui, card) {
+  const company = (card.dataset.company || '').trim();
+  if (!company) return;
+
+  const services = (card.dataset.services || '').trim();
+  activeCard = card;
+
+  ui.companyEl.textContent = company;
+  const hasServices = services.length > 0;
+  ui.serviceRowEl.hidden = !hasServices;
+  ui.servicesEl.textContent = services;
+
+  positionStatus(ui, card);
+  ui.bar.classList.add('is-visible');
+  ui.bar.setAttribute('aria-hidden', 'false');
+}
+
+function hideStatus(ui, card) {
+  if (card && activeCard !== card) return;
+  activeCard = null;
+  ui.bar.classList.remove('is-visible');
+  ui.bar.setAttribute('aria-hidden', 'true');
+}
+
+export function initClientHoverStatus() {
+  const cards = document.querySelectorAll('.sector-logo[data-company]');
+  if (!cards.length) return;
+
+  if (!statusBar) statusBar = createStatusBar();
+  const ui = statusBar;
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => showStatus(ui, card));
+    card.addEventListener('mouseleave', () => hideStatus(ui, card));
+    card.addEventListener('focusin', () => showStatus(ui, card));
+    card.addEventListener('focusout', (event) => {
+      if (!card.contains(event.relatedTarget)) hideStatus(ui, card);
+    });
+    card.addEventListener('click', () => showStatus(ui, card));
+  });
+
+  const reposition = () => {
+    if (activeCard) positionStatus(ui, activeCard);
+  };
+  window.addEventListener('scroll', reposition, { passive: true });
+  window.addEventListener('resize', reposition, { passive: true });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.sector-logo[data-company]')) hideStatus(ui);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideStatus(ui);
+  });
+}
