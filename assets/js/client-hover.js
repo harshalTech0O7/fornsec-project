@@ -1,11 +1,26 @@
 /* ==========================================================================
    FORnSEC — Client Card Hover Message
-   Displays the organization name and Services Provided directly below the
-   hovered or focused logo card without obscuring the logo itself.
+   Displays the organization name, City/Country, and Services Provided directly
+   below the hovered or focused logo card without obscuring the logo itself.
    ========================================================================== */
 
 let statusBar = null;
 let activeCard = null;
+
+function createMetaRow(className, labelText) {
+  const rowEl = document.createElement('div');
+  rowEl.className = `client-hover-meta-row ${className}`;
+
+  const labelEl = document.createElement('span');
+  labelEl.className = 'client-hover-label';
+  labelEl.textContent = labelText;
+
+  const valueEl = document.createElement('span');
+  valueEl.className = 'client-hover-value';
+
+  rowEl.append(labelEl, valueEl);
+  return { rowEl, labelEl, valueEl };
+}
 
 function createStatusBar() {
   const bar = document.createElement('div');
@@ -17,20 +32,12 @@ function createStatusBar() {
   const companyEl = document.createElement('div');
   companyEl.className = 'client-hover-company';
 
-  const serviceRowEl = document.createElement('div');
-  serviceRowEl.className = 'client-hover-service-row';
+  const location = createMetaRow('client-hover-location-row', 'City: ');
+  const service = createMetaRow('client-hover-service-row', 'Services Provided: ');
 
-  const labelEl = document.createElement('span');
-  labelEl.className = 'client-hover-label';
-  labelEl.textContent = 'Services Provided: ';
-
-  const servicesEl = document.createElement('span');
-  servicesEl.className = 'client-hover-services';
-
-  serviceRowEl.append(labelEl, servicesEl);
-  bar.append(companyEl, serviceRowEl);
+  bar.append(companyEl, location.rowEl, service.rowEl);
   document.body.appendChild(bar);
-  return { bar, companyEl, serviceRowEl, servicesEl };
+  return { bar, companyEl, location, service };
 }
 
 function positionStatus(ui, card) {
@@ -57,13 +64,21 @@ function showStatus(ui, card) {
   const company = (card.dataset.company || '').trim();
   if (!company) return;
 
+  const city = (card.dataset.city || '').trim();
+  const country = (card.dataset.country || '').trim();
   const services = (card.dataset.services || '').trim();
   activeCard = card;
 
   ui.companyEl.textContent = company;
-  const hasServices = services.length > 0;
-  ui.serviceRowEl.hidden = !hasServices;
-  ui.servicesEl.textContent = services;
+
+  const locationLabel = country ? 'Country: ' : 'City: ';
+  const locationValue = country || city;
+  ui.location.rowEl.hidden = !locationValue;
+  ui.location.labelEl.textContent = locationLabel;
+  ui.location.valueEl.textContent = locationValue;
+
+  ui.service.rowEl.hidden = !services;
+  ui.service.valueEl.textContent = services;
 
   positionStatus(ui, card);
   ui.bar.classList.add('is-visible');

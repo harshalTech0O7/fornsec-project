@@ -8,8 +8,8 @@ import { initScrollEffects } from './scroll-effects.js?v=20261216c';
 import { initForms } from './forms.js?v=20261216c';
 import { initCookieConsent } from './cookie-consent.js?v=20261216c';
 import { initCertificateViewer } from './certificate-viewer.js?v=20261217a';
-import { initLogoContrast } from './logo-contrast.js?v=20261216c';
-import { initClientHoverStatus } from './client-hover.js?v=20261218b';
+import { initLogoContrast } from './logo-contrast.js?v=20261218a';
+import { initClientHoverStatus } from './client-hover.js?v=20261218c';
 import { initDetailsModal } from './details-modal.js?v=20261216c';
 import { initMapTabs } from './map-tabs.js?v=20261218b';
 

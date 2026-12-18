@@ -510,7 +510,7 @@
   gap: 16px;
 }
 
-/* Transparent tiles; logo-contrast.js adapts each logo to the dark page */
+/* Pale Sky Blue (#BDF6FE) tiles; logo-contrast.js removes white backgrounds & keeps white-only marks legible */
 .sector-logo {
   min-width: 0;
   aspect-ratio: 16 / 10;
@@ -518,9 +518,9 @@
   align-items: center;
   justify-content: center;
   padding: 16px 18px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(189, 246, 254, 0.5);
   border-radius: 12px;
-  background: transparent;
+  background: #BDF6FE;
 }
 
 .sector-logo img {
@@ -580,7 +580,7 @@
   font-weight: 700;
 }
 
-.client-hover-service-row {
+.client-hover-meta-row {
   color: var(--text-primary);
   font-size: 0.78rem;
 }
@@ -590,7 +590,7 @@
   font-weight: 600;
 }
 
-.client-hover-services {
+.client-hover-value {
   color: var(--text-primary);
 }
 
