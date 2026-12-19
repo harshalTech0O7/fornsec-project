@@ -114,13 +114,30 @@
   animation: clientNodePulse 3s ease-in-out infinite;
 }
 
-.node-two { animation-delay: 0.6s; }
-.node-three { animation-delay: 1.2s; }
-.node-four { animation-delay: 1.8s; }
+.node-two {
+  animation-delay: 0.6s;
+}
+
+.node-three {
+  animation-delay: 1.2s;
+}
+
+.node-four {
+  animation-delay: 1.8s;
+}
 
 @keyframes clientNodePulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.78); }
-  50% { opacity: 1; transform: scale(1.18); }
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
 }
 
 .client-intro,
@@ -289,7 +306,7 @@
   transform: scaleX(1);
 }
 
-.industry-card > span {
+.industry-card>span {
   color: var(--brand-cyan);
   font-family: var(--font-display);
   font-size: 0.75rem;
@@ -374,6 +391,7 @@
 }
 
 @media (max-width: 1100px) {
+
   .clients-hero-grid,
   .client-intro-grid,
   .professional-grid {
@@ -539,59 +557,6 @@
   outline: none;
   border-color: var(--brand-cyan);
   box-shadow: var(--glow-cyan);
-}
-
-.client-hover-status {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 1150;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  width: max-content;
-  max-width: min(380px, calc(100vw - 24px));
-  padding: 9px 14px;
-  border: 1px solid rgba(0, 197, 232, 0.5);
-  border-radius: 10px;
-  background: rgba(7, 20, 40, 0.96);
-  box-shadow: 0 12px 30px rgba(2, 8, 20, 0.65), 0 0 18px rgba(0, 197, 232, 0.16);
-  color: var(--text-primary);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity var(--transition-fast), visibility var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.client-hover-status.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.client-hover-company {
-  color: var(--white);
-  font-weight: 700;
-}
-
-.client-hover-meta-row {
-  color: var(--text-primary);
-  font-size: 0.78rem;
-}
-
-.client-hover-label {
-  color: var(--brand-cyan-bright);
-  font-weight: 600;
-}
-
-.client-hover-value {
-  color: var(--text-primary);
 }
 
 html.logo-adapt .sector-logo img {

@@ -92,8 +92,10 @@ function hideStatus(ui, card) {
   ui.bar.setAttribute('aria-hidden', 'true');
 }
 
+const CLIENT_CARD_SELECTOR = '.sector-logo[data-company], .client-logo-card[data-company]';
+
 export function initClientHoverStatus() {
-  const cards = document.querySelectorAll('.sector-logo[data-company]');
+  const cards = document.querySelectorAll(CLIENT_CARD_SELECTOR);
   if (!cards.length) return;
 
   if (!statusBar) statusBar = createStatusBar();
@@ -116,7 +118,7 @@ export function initClientHoverStatus() {
   window.addEventListener('resize', reposition, { passive: true });
 
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('.sector-logo[data-company]')) hideStatus(ui);
+    if (!event.target.closest(CLIENT_CARD_SELECTOR)) hideStatus(ui);
   });
 
   document.addEventListener('keydown', (event) => {
