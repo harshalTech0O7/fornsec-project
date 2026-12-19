@@ -147,56 +147,138 @@
           </div>
         </div>
 
-        <div class="clients-visual reveal" aria-label="FORnSEC client sectors illustration">
-          <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-            aria-labelledby="clients-visual-title clients-visual-desc">
-            <title id="clients-visual-title">Government and enterprise trust network</title>
-            <desc id="clients-visual-desc">A connected network of institutional and corporate service sectors</desc>
-            <defs>
-              <linearGradient id="networkCyan" x1="70" y1="60" x2="450" y2="350" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00D4FF" />
-                <stop offset="1" stop-color="#087BFF" />
-              </linearGradient>
-            </defs>
-            <circle cx="260" cy="210" r="168" stroke="#00C5E8" stroke-opacity="0.10" stroke-width="1" />
-            <circle cx="260" cy="210" r="122" stroke="#087BFF" stroke-opacity="0.18" stroke-width="1"
-              stroke-dasharray="8 12" />
-            <path d="M260 210L118 118M260 210L402 118M260 210L118 302M260 210L402 302" stroke="url(#networkCyan)"
-              stroke-opacity="0.48" stroke-width="2" />
-            <circle cx="260" cy="210" r="56" fill="#087BFF" fill-opacity="0.12" stroke="#00D4FF" stroke-width="2" />
-            <path d="M260 175l30 12v25c0 22-12 36-30 43-18-7-30-21-30-43v-25l30-12z" fill="#071428" stroke="#00D4FF"
-              stroke-width="2" />
-            <path d="M249 211l8 8 15-18" stroke="#00D4FF" stroke-width="5" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <g>
-              <rect x="72" y="74" width="92" height="72" rx="12" fill="#071428" stroke="#00C5E8"
-                stroke-opacity="0.50" />
-              <path d="M118 98v24M106 122h24M100 122l18-24 18 24" stroke="#00D4FF" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-            <g>
-              <rect x="356" y="74" width="92" height="72" rx="12" fill="#071428" stroke="#087BFF"
-                stroke-opacity="0.50" />
-              <path d="M378 122h48M384 122V94h36v28M392 94V86h20v8" stroke="#69C4C3" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-            <g>
-              <rect x="72" y="258" width="92" height="72" rx="12" fill="#071428" stroke="#087BFF"
-                stroke-opacity="0.50" />
-              <path d="M96 306h44M102 306v-22h32v22M108 284v-8h20v8" stroke="#00D4FF" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-            <g>
-              <rect x="356" y="258" width="92" height="72" rx="12" fill="#071428" stroke="#00C5E8"
-                stroke-opacity="0.50" />
-              <circle cx="402" cy="286" r="14" stroke="#69C4C3" stroke-width="3" />
-              <path d="M389 312h26M402 300v12" stroke="#69C4C3" stroke-width="3" stroke-linecap="round" />
-            </g>
-            <circle class="client-node node-one" cx="118" cy="118" r="7" fill="#00D4FF" />
-            <circle class="client-node node-two" cx="402" cy="118" r="7" fill="#087BFF" />
-            <circle class="client-node node-three" cx="118" cy="302" r="7" fill="#69C4C3" />
-            <circle class="client-node node-four" cx="402" cy="302" r="7" fill="#00D4FF" />
-          </svg>
+        <div class="clients-visual global-map-card reveal" aria-label="FORnSEC global presence and India offices map">
+          <div class="global-map-header">
+            <span class="global-map-tag">Global Client Footprint</span>
+            <span id="global-map-status" class="global-map-status" aria-live="polite">India HQ (Nagpur &amp; Mumbai) &middot; 8 International Regions</span>
+          </div>
+
+          <div class="global-map-stage">
+            <img class="global-map-img" src="assets/images/global-world-map.jpg" width="1480" height="986"
+              alt="World map highlighting FORnSEC offices in India and international client regions">
+            <svg class="global-map-overlay" viewBox="0 0 1000 666" fill="none" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-labelledby="clients-visual-title clients-visual-desc">
+              <title id="clients-visual-title">FORnSEC Global Presence and India Offices Map</title>
+              <desc id="clients-visual-desc">World map highlighting FORnSEC Nagpur and Mumbai offices in India and international client regions in Canada, USA, Nigeria, Dubai, Turkey, Japan, and Luxembourg</desc>
+              <defs>
+                <radialGradient id="indiaAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.78" />
+                  <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#00D4FF" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="arcLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#040D1F" stop-opacity="0.85" />
+                  <stop offset="50%" stop-color="#0068A0" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#040D1F" stop-opacity="0.75" />
+                </linearGradient>
+              </defs>
+
+              <!-- Extra Highlighted INDIA Glow & Ring -->
+              <circle cx="648" cy="344" r="68" fill="url(#indiaAura)" />
+              <circle class="india-focus-ring" cx="648" cy="344" r="34" stroke="#FFFFFF" stroke-opacity="0.95"
+                stroke-width="2" stroke-dasharray="6 4" />
+              <text x="648" y="398" text-anchor="middle" fill="#00F0FF" font-family="Orbitron, sans-serif"
+                font-size="14" font-weight="800" letter-spacing="2.2" paint-order="stroke" stroke="#040D1F"
+                stroke-width="5">INDIA</text>
+
+              <!-- Network Connection Arcs from India to International Clients -->
+              <g stroke="url(#arcLine)" stroke-width="1.8" stroke-dasharray="5 5" fill="none">
+                <path d="M648,344 Q405,145 160,185" />
+                <path d="M648,344 Q400,205 162,278" />
+                <path d="M648,344 Q548,200 445,215" />
+                <path d="M648,344 Q545,380 442,382" />
+                <path d="M648,344 Q580,262 512,252" />
+                <path d="M648,344 Q608,325 568,318" />
+                <path d="M648,344 Q748,268 842,265" />
+                <path d="M648,344 Q702,386 746,414" />
+              </g>
+
+              <!-- International Client Pins -->
+              <g class="map-pin pin-intl" data-location="canada" tabindex="0" role="button" aria-label="Canada international client region">
+                <circle class="pin-pulse" cx="160" cy="185" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="160" cy="185" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="160" y="166" text-anchor="middle">Canada</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="usa" tabindex="0" role="button" aria-label="USA international client region">
+                <circle class="pin-pulse" cx="162" cy="278" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="162" cy="278" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="162" y="302" text-anchor="middle">USA</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="luxembourg" tabindex="0" role="button" aria-label="Luxembourg international client region">
+                <circle class="pin-pulse" cx="445" cy="215" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="445" cy="215" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="445" y="196" text-anchor="middle">Luxembourg</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="nigeria" tabindex="0" role="button" aria-label="Nigeria international client region">
+                <circle class="pin-pulse" cx="442" cy="382" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="442" cy="382" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="442" y="406" text-anchor="middle">Nigeria</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="turkey" tabindex="0" role="button" aria-label="Turkey international client region">
+                <circle class="pin-pulse" cx="512" cy="252" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="512" cy="252" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="512" y="233" text-anchor="middle">Turkey</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="dubai" tabindex="0" role="button" aria-label="Dubai UAE international client region">
+                <circle class="pin-pulse" cx="568" cy="318" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="568" cy="318" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="556" y="305" text-anchor="end">Dubai</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="japan" tabindex="0" role="button" aria-label="Japan international client region">
+                <circle class="pin-pulse" cx="842" cy="265" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="842" cy="265" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="842" y="246" text-anchor="middle">Japan</text>
+              </g>
+
+              <g class="map-pin pin-intl" data-location="malaysia" tabindex="0" role="button" aria-label="Malaysia international client region">
+                <circle class="pin-pulse" cx="746" cy="414" r="13" fill="#00D4FF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="746" cy="414" r="6" fill="#00D4FF" stroke="#040D1F" stroke-width="2" />
+                <text class="pin-label" x="760" y="428" text-anchor="start">Malaysia</text>
+              </g>
+
+              <!-- India Office Pins (Extra Highlighted) -->
+              <g class="map-pin pin-india" data-location="nagpur" tabindex="0" role="button" aria-label="Nagpur Office India">
+                <circle class="pin-pulse pin-pulse-india" cx="652" cy="336" r="18" fill="#FFFFFF" fill-opacity="0.45" />
+                <circle class="pin-dot" cx="652" cy="336" r="7" fill="#FFFFFF" stroke="#040D1F" stroke-width="2.5" />
+                <text class="pin-label pin-label-india" x="668" y="332" text-anchor="start">Nagpur</text>
+              </g>
+
+              <g class="map-pin pin-india" data-location="mumbai" tabindex="0" role="button" aria-label="Mumbai Office India">
+                <circle class="pin-pulse pin-pulse-india" cx="632" cy="352" r="16" fill="#FFFFFF" fill-opacity="0.42" />
+                <circle class="pin-dot" cx="632" cy="352" r="6.5" fill="#FFFFFF" stroke="#040D1F" stroke-width="2.5" />
+                <text class="pin-label pin-label-india" x="618" y="370" text-anchor="end">Mumbai</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="global-map-legend">
+            <div class="legend-group legend-india">
+              <span class="legend-group-label">India Offices</span>
+              <div class="legend-chips">
+                <button type="button" class="map-chip map-chip-india is-active" data-location="nagpur">Nagpur Office</button>
+                <button type="button" class="map-chip map-chip-india is-active" data-location="mumbai">Mumbai Office</button>
+              </div>
+            </div>
+            <div class="legend-group">
+              <span class="legend-group-label">International Clients</span>
+              <div class="legend-chips">
+                <button type="button" class="map-chip" data-location="canada">Canada</button>
+                <button type="button" class="map-chip" data-location="usa">USA</button>
+                <button type="button" class="map-chip" data-location="nigeria">Nigeria</button>
+                <button type="button" class="map-chip" data-location="dubai">Dubai</button>
+                <button type="button" class="map-chip" data-location="turkey">Turkey</button>
+                <button type="button" class="map-chip" data-location="japan">Japan</button>
+                <button type="button" class="map-chip" data-location="luxembourg">Luxembourg</button>
+                <button type="button" class="map-chip" data-location="malaysia">Malaysia</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

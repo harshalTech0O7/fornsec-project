@@ -12,6 +12,7 @@ import { initLogoContrast } from './logo-contrast.js?v=20261218a';
 import { initClientHoverStatus } from './client-hover.js?v=20261219b';
 import { initDetailsModal } from './details-modal.js?v=20261216c';
 import { initMapTabs } from './map-tabs.js?v=20261218b';
+import { initGlobalMap } from './global-map.js?v=20261219a';
 
 function initClientLogoFallbacks() {
   document.querySelectorAll('.client-logo-card img').forEach((img) => {
@@ -34,4 +35,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertificateViewer();
   initDetailsModal();
   initMapTabs();
+  initGlobalMap();
 });
