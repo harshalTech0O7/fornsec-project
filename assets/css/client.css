@@ -140,7 +140,7 @@
   border: 1px solid var(--border-subtle);
   background: #040D1F;
   overflow: hidden;
-  aspect-ratio: 1480 / 986;
+  aspect-ratio: 16 / 9;
 }
 
 .global-map-img {
@@ -750,4 +750,7 @@ html.logo-adapt .sector-logo img.is-ready {
   .sector-logo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.sector-logo-original img {
+  filter: url(#leixir-remove-black);
 }

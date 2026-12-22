@@ -1,3 +1,5 @@
+export const INQUIRY_TYPES = ["Digital Forensic Investigation", "Corporate Fraud Investigation", "Ransomware Investigation", "Legal Litigation Support", "Digital Forensics Readiness Assessment", "IR Forensic Retainer Service", "VAPT Services", "Cyber Security Audit (RBI/SEBI aligned)", "Cloud Security Assessment", "Performance Testing", "Ransomware Readiness Assessment", "BCP & DR Compliance", "DPDP Act 2023 Compliance", "ISO 27001/9001 Compliance", "GDPR Compliance", "HIPAA Compliance", "SOC 2 Compliance", "PCI DSS Compliance", "SAR-DL System Audit", "Training Program", "Other"];
+
 /* Client-side consultation form validation */
 export function validateConsultationForm(data) {
   const errors = {};
@@ -26,7 +28,7 @@ export function validateConsultationForm(data) {
   }
 
   if (!inquiryType) errors.inquiryType = 'Select an inquiry type.';
-  else if (!['Service', 'Product', 'Certification Course'].includes(inquiryType)) {
+  else if (!INQUIRY_TYPES.includes(inquiryType)) {
     errors.inquiryType = 'Select a valid inquiry type.';
   }
 

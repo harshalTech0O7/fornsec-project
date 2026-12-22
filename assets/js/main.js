@@ -5,10 +5,10 @@
 import { initNavigation } from './navigation.js?v=20261216c';
 import { initAnimations } from './animations.js?v=20261216c';
 import { initScrollEffects } from './scroll-effects.js?v=20261216c';
-import { initForms } from './forms.js?v=20261216c';
+import { initForms } from './forms.js?v=20261222b';
 import { initCookieConsent } from './cookie-consent.js?v=20261216c';
 import { initCertificateViewer } from './certificate-viewer.js?v=20261217a';
-import { initLogoContrast } from './logo-contrast.js?v=20261218a';
+import { initLogoContrast } from './logo-contrast.js?v=20261222c';
 import { initClientHoverStatus } from './client-hover.js?v=20261219b';
 import { initDetailsModal } from './details-modal.js?v=20261216c';
 import { initMapTabs } from './map-tabs.js?v=20261218b';

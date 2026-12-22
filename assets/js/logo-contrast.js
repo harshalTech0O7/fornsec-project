@@ -130,7 +130,7 @@ function adapt(img) {
   img.classList.add('is-ready');
 }
 
-export function initLogoContrast(selector = '.sector-logo img') {
+export function initLogoContrast(selector = '.sector-logo:not(.sector-logo-original) img') {
   const images = document.querySelectorAll(selector);
   if (!images.length) return;
   document.documentElement.classList.add('logo-adapt');
