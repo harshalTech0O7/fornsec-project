@@ -1,12 +1,11 @@
 /* Consultation form validation and provider submission handler */
-import { validateConsultationForm } from './validation.js?v=20261216c';
+import { validateConsultationForm } from './validation.js?v=20261222b';
 
 export function initForms() {
   const form = document.querySelector('#consultation-form');
   if (!form) return;
 
   const status = form.querySelector('#form-status');
-  const submitButton = form.querySelector('button[type="submit"]');
 
   const setFieldError = (fieldName, message) => {
     const field = form.elements.namedItem(fieldName);
@@ -58,7 +57,7 @@ export function initForms() {
     });
   });
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
     clearStatus();
 
@@ -82,66 +81,26 @@ export function initForms() {
       return;
     }
 
-    const endpoint = (form.dataset.submissionEndpoint || '').trim();
-    if (!endpoint) {
-      status.textContent = 'The secure submission service is not connected yet. Please use WhatsApp or email, or choose a provider as described below.';
+    const data = getData();
+    const number = (form.dataset.whatsappNumber || '').replace(/\D/g, '');
+    if (!number) {
+      status.textContent = 'The WhatsApp contact is unavailable. Please contact FORnSEC by email.';
       status.className = 'form-status form-status-error';
       status.hidden = false;
       return;
     }
 
-    let submissionUrl;
-    try {
-      submissionUrl = new URL(endpoint, window.location.href);
-    } catch (error) {
-      console.error('Configured consultation endpoint is invalid:', error);
-      status.textContent = 'The configured submission service address is invalid.';
-      status.className = 'form-status form-status-error';
-      status.hidden = false;
-      return;
-    }
-
-    const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-    const isSameOrigin = submissionUrl.origin === window.location.origin;
-    if (
-      submissionUrl.username ||
-      submissionUrl.password ||
-      (!isLocalDevelopment && window.location.protocol !== 'https:') ||
-      (submissionUrl.protocol !== 'https:' && !(isLocalDevelopment && isSameOrigin))
-    ) {
-      status.textContent = 'The configured submission service must use HTTPS.';
-      status.className = 'form-status form-status-error';
-      status.hidden = false;
-      return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = 'Submitting...';
-
-    try {
-      const response = await fetch(submissionUrl.href, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        credentials: 'omit',
-        redirect: 'error',
-        body: JSON.stringify(getData())
-      });
-
-      if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
-
-      form.reset();
-      Object.keys(result.errors).forEach((fieldName) => setFieldError(fieldName, ''));
-      status.textContent = 'Thank you. Your consultation request was submitted successfully.';
-      status.className = 'form-status form-status-success';
-      status.hidden = false;
-    } catch (error) {
-      console.error('Consultation form submission failed:', error);
-      status.textContent = 'Submission could not be confirmed. Please try WhatsApp or email, or try again later.';
-      status.className = 'form-status form-status-error';
-      status.hidden = false;
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Submit Consultation Request';
-    }
+    const message = [
+      `Hello FORnSEC! My name is ${data.firstName.trim()} ${data.lastName.trim()}.`,
+      `Service: ${data.inquiryType}`,
+      `Email: ${data.email.trim()}`,
+      `Phone: ${data.phone.trim()}`,
+      `Message: ${data.message.trim()}`
+    ].join('\n');
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    status.textContent = 'Opening WhatsApp. Please review and send your message there.';
+    status.className = 'form-status form-status-success';
+    status.hidden = false;
+    window.location.assign(url);
   });
 }

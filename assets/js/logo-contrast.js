@@ -1,23 +1,18 @@
 /* ==========================================================================
-   Client logo adaptation for the dark theme
+   Client logo adaptation for the Pale Sky Blue (#BDF6FE) card surface
    --------------------------------------------------------------------------
-   Logo tiles are transparent. Many source logos have a white background or
-   black lettering, which would vanish or clash on the navy page. For each
-   logo this module (in the browser, original files untouched):
-     1. Removes the plain white background connected to the image edges.
-     2. If the logo has no white panel of its own, lightens black/grey
-        lettering to the site's text colour and lifts very dark brand colours
-        so they stay readable.
-   Logos with an intrinsic white panel (seals, boxed marks) keep it.
+   Sector tiles use a Pale Sky Blue (#BDF6FE) background. For each logo this
+   module (in the browser, original files untouched):
+     1. Removes the plain white background connected to the image edges so the
+        Pale Sky Blue card shows cleanly behind the mark.
+     2. If a transparent logo consists almost entirely of white/light-grey
+        lettering, darkens those neutral light pixels to deep navy so they
+        stay legible on Pale Sky Blue without altering dark or coloured marks.
    ========================================================================== */
 
 const MAX_WIDTH = 480;
 const WHITE_MIN = 228; // channel value treated as "background white"
-const TEXT_RGB = [226, 236, 247]; // --text-primary
-
-function idx(x, y, w) {
-  return (y * w + x) * 4;
-}
+const DARK_TEXT_RGB = [4, 24, 53]; // deep navy for high contrast on #BDF6FE
 
 function processLogo(img) {
   const scale = Math.min(1, MAX_WIDTH / img.naturalWidth);
@@ -86,17 +81,23 @@ function processLogo(img) {
     }
   }
 
-  /* 2. Decide whether the logo carries its own white panel */
+  /* 2. Darken white-only transparent marks so they stay legible on #BDF6FE */
   let opaque = 0;
-  let white = 0;
+  let lightNeutral = 0;
+  let dark = 0;
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 128) continue;
     opaque += 1;
-    if (Math.min(d[i], d[i + 1], d[i + 2]) >= WHITE_MIN - 8) white += 1;
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    if (lum >= 200 && Math.max(r, g, b) - Math.min(r, g, b) < 50) lightNeutral += 1;
+    if (lum < 140) dark += 1;
   }
-  const hasWhitePanel = opaque > 0 && white / opaque > 0.3;
+  const isWhiteMark = opaque > 0 && lightNeutral / opaque > 0.6 && dark / opaque < 0.15;
 
-  if (!hasWhitePanel) {
+  if (isWhiteMark) {
     for (let i = 0; i < d.length; i += 4) {
       if (d[i + 3] === 0) continue;
       const r = d[i];
@@ -105,20 +106,11 @@ function processLogo(img) {
       const max = Math.max(r, g, b);
       const min = Math.min(r, g, b);
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      let k = 0;
-      let target = TEXT_RGB;
-      if (max - min < 50) {
-        // black / grey lettering -> light text colour
-        k = Math.max(0, Math.min(1, (170 - lum) / 120));
-      } else if (lum < 110) {
-        // dark brand colour (navy, maroon, deep green) -> lift toward white
-        k = ((110 - lum) / 110) * 0.8;
-        target = [255, 255, 255];
-      }
-      if (k > 0) {
-        d[i] = Math.round(r + (target[0] - r) * k);
-        d[i + 1] = Math.round(g + (target[1] - g) * k);
-        d[i + 2] = Math.round(b + (target[2] - b) * k);
+      if (max - min < 50 && lum >= 165) {
+        const k = Math.max(0, Math.min(1, (lum - 165) / 85));
+        d[i] = Math.round(r + (DARK_TEXT_RGB[0] - r) * k);
+        d[i + 1] = Math.round(g + (DARK_TEXT_RGB[1] - g) * k);
+        d[i + 2] = Math.round(b + (DARK_TEXT_RGB[2] - b) * k);
       }
     }
   }
@@ -138,7 +130,7 @@ function adapt(img) {
   img.classList.add('is-ready');
 }
 
-export function initLogoContrast(selector = '.sector-logo img') {
+export function initLogoContrast(selector = '.sector-logo:not(.sector-logo-original) img') {
   const images = document.querySelectorAll(selector);
   if (!images.length) return;
   document.documentElement.classList.add('logo-adapt');

@@ -98,29 +98,187 @@
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 48%, rgba(0, 197, 232, 0.12), transparent 42%),
-    rgba(7, 20, 40, 0.72);
+    radial-gradient(circle at 68% 48%, rgba(0, 212, 255, 0.16), transparent 44%),
+    rgba(7, 20, 40, 0.78);
   box-shadow: var(--shadow-card), var(--glow-blue);
   overflow: hidden;
+  padding: 20px 22px;
 }
 
-.clients-visual svg {
+.global-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.global-map-tag {
+  color: var(--brand-cyan);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.global-map-status {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(4, 13, 31, 0.65);
+}
+
+.global-map-stage {
+  position: relative;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-subtle);
+  background: #040D1F;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.global-map-img {
   width: 100%;
-  max-height: 440px;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.client-node {
+.global-map-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.india-focus-ring {
+  transform-box: fill-box;
   transform-origin: center;
-  animation: clientNodePulse 3s ease-in-out infinite;
+  animation: indiaRingSpin 18s linear infinite;
 }
 
-.node-two { animation-delay: 0.6s; }
-.node-three { animation-delay: 1.2s; }
-.node-four { animation-delay: 1.8s; }
+@keyframes indiaRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 
-@keyframes clientNodePulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.78); }
-  50% { opacity: 1; transform: scale(1.18); }
+.map-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPinPulse 2.8s ease-in-out infinite;
+}
+
+.pin-pulse-india {
+  animation-duration: 2s;
+}
+
+@keyframes mapPinPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1.25); }
+}
+
+.pin-label {
+  fill: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: #040D1F;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.pin-label-india {
+  fill: #00F0FF;
+  font-size: 12px;
+}
+
+.map-pin.is-focused .pin-dot,
+.map-pin:hover .pin-dot {
+  fill: #FFFFFF;
+  stroke: #00F0FF;
+  stroke-width: 2.5;
+}
+
+.map-pin.is-focused .pin-label,
+.map-pin:hover .pin-label {
+  fill: #00F0FF;
+}
+
+.global-map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.legend-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-group-label {
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-width: 122px;
+}
+
+.legend-india .legend-group-label {
+  color: var(--brand-cyan-bright);
+}
+
+.legend-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-chip {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(4, 13, 31, 0.7);
+  color: var(--text-body);
+  padding: 4px 10px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.map-chip-india {
+  border-color: rgba(0, 212, 255, 0.65);
+  background: rgba(0, 197, 232, 0.16);
+  color: var(--white);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.22);
+}
+
+.map-chip:hover,
+.map-chip.is-focused {
+  border-color: var(--brand-cyan-bright);
+  background: var(--gradient-brand);
+  color: var(--bg-abyss);
 }
 
 .client-intro,
@@ -289,7 +447,7 @@
   transform: scaleX(1);
 }
 
-.industry-card > span {
+.industry-card>span {
   color: var(--brand-cyan);
   font-family: var(--font-display);
   font-size: 0.75rem;
@@ -374,6 +532,7 @@
 }
 
 @media (max-width: 1100px) {
+
   .clients-hero-grid,
   .client-intro-grid,
   .professional-grid {
@@ -510,7 +669,7 @@
   gap: 16px;
 }
 
-/* Transparent tiles; logo-contrast.js adapts each logo to the dark page */
+/* Pale Sky Blue (#BDF6FE) tiles; logo-contrast.js removes white backgrounds & keeps white-only marks legible */
 .sector-logo {
   min-width: 0;
   aspect-ratio: 16 / 10;
@@ -518,9 +677,9 @@
   align-items: center;
   justify-content: center;
   padding: 16px 18px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(189, 246, 254, 0.5);
   border-radius: 12px;
-  background: transparent;
+  background: #BDF6FE;
 }
 
 .sector-logo img {
@@ -529,6 +688,16 @@
   height: 100%;
   max-height: 80px;
   object-fit: contain;
+}
+
+.sector-logo[data-company] {
+  cursor: pointer;
+}
+
+.sector-logo[data-company]:focus-visible {
+  outline: none;
+  border-color: var(--brand-cyan);
+  box-shadow: var(--glow-cyan);
 }
 
 html.logo-adapt .sector-logo img {
@@ -545,7 +714,8 @@ html.logo-adapt .sector-logo img.is-ready {
     transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
   }
 
-  .sector-logo:hover {
+  .sector-logo:hover,
+  .sector-logo[data-company]:focus-visible {
     transform: translateY(-4px);
     border-color: var(--brand-cyan);
     box-shadow: var(--glow-cyan);
@@ -580,4 +750,7 @@ html.logo-adapt .sector-logo img.is-ready {
   .sector-logo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.sector-logo-original img {
+  filter: url(#leixir-remove-black);
 }

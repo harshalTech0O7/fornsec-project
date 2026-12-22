@@ -650,12 +650,29 @@ body.nav-menu-open {
   transform: translateY(0);
 }
 
-.mobile-nav.open a:nth-of-type(2) { transition-delay: 35ms; }
-.mobile-nav.open a:nth-of-type(3) { transition-delay: 55ms; }
-.mobile-nav.open a:nth-of-type(4) { transition-delay: 75ms; }
-.mobile-nav.open a:nth-of-type(5) { transition-delay: 95ms; }
-.mobile-nav.open a:nth-of-type(6) { transition-delay: 115ms; }
-.mobile-nav.open a:nth-of-type(7) { transition-delay: 135ms; }
+.mobile-nav.open a:nth-of-type(2) {
+  transition-delay: 35ms;
+}
+
+.mobile-nav.open a:nth-of-type(3) {
+  transition-delay: 55ms;
+}
+
+.mobile-nav.open a:nth-of-type(4) {
+  transition-delay: 75ms;
+}
+
+.mobile-nav.open a:nth-of-type(5) {
+  transition-delay: 95ms;
+}
+
+.mobile-nav.open a:nth-of-type(6) {
+  transition-delay: 115ms;
+}
+
+.mobile-nav.open a:nth-of-type(7) {
+  transition-delay: 135ms;
+}
 
 .mobile-nav .mobile-nav-cta {
   justify-self: stretch;
@@ -1086,7 +1103,9 @@ html.motion-enabled .bg-circuit-grid::before {
 }
 
 @keyframes circuitDrift {
-  to { background-position: 56px 56px, -56px 56px; }
+  to {
+    background-position: 56px 56px, -56px 56px;
+  }
 }
 
 html.motion-enabled :is(.hero, .services-hero, .products-hero, .about-hero, .academic-hero, .clients-hero, .consultation-hero) h1 {
@@ -1115,22 +1134,43 @@ html.motion-enabled .reveal {
 }
 
 @keyframes heroTitleEnter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes heroCopyEnter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes circuitTrace {
-  to { stroke-dashoffset: -160; }
+  to {
+    stroke-dashoffset: -160;
+  }
 }
 
 @keyframes ambientFloat {
-  from { transform: translate3d(0, -6px, 0); }
-  to { transform: translate3d(0, 8px, 0); }
+  from {
+    transform: translate3d(0, -6px, 0);
+  }
+
+  to {
+    transform: translate3d(0, 8px, 0);
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1363,6 +1403,7 @@ html.motion-enabled .reveal {
 }
 
 @media (hover: none) {
+
   .card:hover,
   .client-logo-card:hover,
   .program-card:hover,
@@ -1644,7 +1685,7 @@ html.motion-enabled .reveal {
   overflow-y: auto;
 }
 
-.cookie-modal-body > .cookie-text {
+.cookie-modal-body>.cookie-text {
   margin-bottom: 16px;
 }
 
@@ -1730,21 +1771,21 @@ html.motion-enabled .reveal {
   transition: transform var(--transition-fast);
 }
 
-.cookie-switch input:checked + .cookie-switch-track {
+.cookie-switch input:checked+.cookie-switch-track {
   background: var(--gradient-brand);
   border-color: transparent;
 }
 
-.cookie-switch input:checked + .cookie-switch-track::after {
+.cookie-switch input:checked+.cookie-switch-track::after {
   transform: translateX(20px);
   background: var(--white);
 }
 
-.cookie-switch input:disabled + .cookie-switch-track {
+.cookie-switch input:disabled+.cookie-switch-track {
   opacity: 0.6;
 }
 
-.cookie-switch input:focus-visible + .cookie-switch-track {
+.cookie-switch input:focus-visible+.cookie-switch-track {
   outline: 2px solid var(--brand-cyan-bright);
   outline-offset: 3px;
 }
@@ -2112,6 +2153,7 @@ html.cert-modal-open {
     gap: 8px 16px;
   }
 }
+
 /* --------------------------------------------------------------------------
    18. "VIEW MORE" DETAILS POPUP
    Reuses the certificate popup shell (.cert-modal); see details-modal.js.
@@ -2191,8 +2233,8 @@ html.cert-modal-open {
   outline: none;
 }
 
-.details-modal .details-modal-body > * + .prod-sublabel,
-.details-modal .details-modal-body > * + .details-heading {
+.details-modal .details-modal-body>*+.prod-sublabel,
+.details-modal .details-modal-body>*+.details-heading {
   margin-top: 6px;
 }
 
@@ -2218,7 +2260,7 @@ html.cert-modal-open {
   display: none;
 }
 
-.details-modal-footer > * {
+.details-modal-footer>* {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -2306,7 +2348,7 @@ html.cert-modal-open {
   margin: 0 0 14px;
 }
 
-.details-modal-body > * + .details-section-head {
+.details-modal-body>*+.details-section-head {
   margin-top: 10px;
   padding-top: 22px;
   border-top: 1px solid var(--border-subtle);
@@ -2371,4 +2413,60 @@ a.details-link-chip:focus-visible {
   .details-cover-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* --------------------------------------------------------------------------
+   18. CLIENT CARD HOVER STATUS TOOLTIP (Homepage & Clients Page)
+   -------------------------------------------------------------------------- */
+.client-hover-status {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  max-width: min(380px, calc(100vw - 24px));
+  padding: 9px 14px;
+  border: 1px solid rgba(0, 197, 232, 0.5);
+  border-radius: 10px;
+  background: rgba(7, 20, 40, 0.96);
+  box-shadow: 0 12px 30px rgba(2, 8, 20, 0.65), 0 0 18px rgba(0, 197, 232, 0.16);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), visibility var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.client-hover-status.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.client-hover-company {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.client-hover-meta-row {
+  color: var(--text-primary);
+  font-size: 0.78rem;
+}
+
+.client-hover-label {
+  color: var(--brand-cyan-bright);
+  font-weight: 600;
+}
+
+.client-hover-value {
+  color: var(--text-primary);
 }
