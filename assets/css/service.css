@@ -218,6 +218,18 @@
   border-top: 1px solid var(--border-subtle);
 }
 
+#readiness-ir .service-scope-list {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  #readiness-ir .grid-3 > .service-detail-card:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 28px) / 2);
+    justify-self: center;
+  }
+}
+
 /* Review Notice Badge for Unverified Scopes */
 .badge-review {
   background: rgba(120, 146, 173, 0.16);
