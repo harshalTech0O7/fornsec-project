@@ -29,6 +29,23 @@
   animation: ri-rack-light 4.4s ease-in-out both;
 }
 
+.ri-page .ri-hero-image {
+  left: 0;
+}
+
+.ri-page .ri-hero-image img {
+  animation: ri-hero-drift 17s ease-in-out infinite alternate;
+}
+
+.ri-page .ri-hero-image::before {
+  animation: ri-rack-light 11s ease-in-out infinite;
+}
+
+@keyframes ri-hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.035) translateX(-.6%); }
+}
+
 .ri-scope {
   background:
     radial-gradient(ellipse at 8% 15%, rgb(7 95 140 / 29%), transparent 45%),
@@ -72,7 +89,14 @@
   .ri-scope .cfi-toggle { width: 27px; height: 27px; }
 }
 
+@media (max-width: 760px) {
+  .ri-page .ri-hero-image {
+    min-height: 224px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ri-hero-image img, .ri-hero-image::before { animation: none; }
+  .ri-hero-image img, .ri-hero-image::before,
+  .ri-page .ri-hero-image img, .ri-page .ri-hero-image::before { animation: none; }
   .ri-hero-image::before { opacity: 0; }
 }
