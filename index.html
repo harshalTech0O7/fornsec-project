@@ -102,7 +102,58 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="service.html">Services</a>
+        <div class="nav-dropdown">
+          <a class="nav-link" href="service.html">Services <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <ul class="nav-dropdown-menu" aria-label="Services categories">
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="service.html#compliance-audit">Compliance &amp; GRC Service <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="services/dpdp-act-2023.html">DPDP Act 2023 Compliance</a></li>
+                <li><a href="services/iso-27001.html">ISO 27001 Compliance</a></li>
+                <li><a href="services/iso-9001.html">ISO 9001 Compliance</a></li>
+                <li><a href="services/gdpr-compliance.html">GDPR Compliance</a></li>
+                <li><a href="services/hipaa-compliance.html">HIPAA Compliance</a></li>
+                <li><a href="services/soc-2-compliance.html">SOC 2 Compliance</a></li>
+                <li><a href="services/pci-dss-compliance.html">PCI DSS Compliance</a></li>
+                <li><a href="services/sar-dl-system-audit.html">SAR-DL System Audit</a></li>
+                <li><a href="services/cyber-security-audit.html">Cyber Security Audit</a></li>
+                <li><a href="services/bcp-dr-compliance.html">BCP &amp; DR Compliance</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="service.html#cyber-forensic">Cyber Forensic <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="services/cyber-forensic-investigation.html">Cyber Forensic Investigation</a></li>
+                <li><a href="services/corporate-fraud-investigation.html">Corporate Fraud Investigation</a></li>
+                <li><a href="services/ransomware-investigation.html">Ransomware Investigation</a></li>
+                <li><a href="services/ir-forensics-retainer.html">IR Forensics Retainer</a></li>
+                <li><a href="services/legal-litigation-support.html">Legal Litigation Support</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="service.html#cyber-security">Cyber Security <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="services/vapt-services.html">VAPT Services</a></li>
+                <li><a href="services/source-code-review.html">Source Code Review</a></li>
+                <li><a href="services/performance-testing.html">Performance Testing</a></li>
+                <li><a href="services/cloud-security-assessment.html">Cloud Security Assessment</a></li>
+                <li><a href="services/soc-services.html">SOC Services</a></li>
+                <li><a href="services/ransomware-readiness.html">Ransomware Readiness Assessment (RRA)</a></li>
+                <li><a href="services/dfra-readiness.html">DFRA (Digital Forensics Readiness Assessment)</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="service.html#it-digital-marketing">IT &amp; Digital Marketing <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="services/website-mobile-app-development.html">Website &amp; Mobile App Development</a></li>
+                <li><a href="services/search-engine-optimization.html">Search Engine Optimization (SEO)</a></li>
+                <li><a href="services/social-media-marketing.html">Social Media Marketing</a></li>
+                <li><a href="services/genai-ai-agents-rag.html">GenAI, AI Agents &amp; RAG</a></li>
+                <li><a href="services/it-infrastructure-managed-services.html">IT Infrastructure &amp; Managed Services</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
         <a class="nav-link" href="product.html">Products</a>
         <a class="nav-link" href="about.html">About</a>
         <a class="nav-link" href="academic.html">Academic</a>
@@ -125,7 +176,51 @@
 
   <nav class="mobile-nav" id="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
     <a href="index.html">Home</a>
-    <a href="service.html">Services</a>
+    <div class="mobile-services-group">
+      <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-main">Services <span>+</span></button>
+      <div class="mobile-sub-list" id="mobile-svc-main">
+        <a href="service.html">All Services Overview</a>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-1">Compliance &amp; GRC Service <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-1">
+          <a href="services/dpdp-act-2023.html">DPDP Act 2023 Compliance</a>
+          <a href="services/iso-27001.html">ISO 27001 Compliance</a>
+          <a href="services/iso-9001.html">ISO 9001 Compliance</a>
+          <a href="services/gdpr-compliance.html">GDPR Compliance</a>
+          <a href="services/hipaa-compliance.html">HIPAA Compliance</a>
+          <a href="services/soc-2-compliance.html">SOC 2 Compliance</a>
+          <a href="services/pci-dss-compliance.html">PCI DSS Compliance</a>
+          <a href="services/sar-dl-system-audit.html">SAR-DL System Audit</a>
+          <a href="services/cyber-security-audit.html">Cyber Security Audit</a>
+          <a href="services/bcp-dr-compliance.html">BCP &amp; DR Compliance</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-2">Cyber Forensic <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-2">
+          <a href="services/cyber-forensic-investigation.html">Cyber Forensic Investigation</a>
+          <a href="services/corporate-fraud-investigation.html">Corporate Fraud Investigation</a>
+          <a href="services/ransomware-investigation.html">Ransomware Investigation</a>
+          <a href="services/ir-forensics-retainer.html">IR Forensics Retainer</a>
+          <a href="services/legal-litigation-support.html">Legal Litigation Support</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-3">Cyber Security <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-3">
+          <a href="services/vapt-services.html">VAPT Services</a>
+          <a href="services/source-code-review.html">Source Code Review</a>
+          <a href="services/performance-testing.html">Performance Testing</a>
+          <a href="services/cloud-security-assessment.html">Cloud Security Assessment</a>
+          <a href="services/soc-services.html">SOC Services</a>
+          <a href="services/ransomware-readiness.html">Ransomware Readiness Assessment (RRA)</a>
+          <a href="services/dfra-readiness.html">DFRA (Digital Forensics Readiness Assessment)</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-4">IT &amp; Digital Marketing <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-4">
+          <a href="services/website-mobile-app-development.html">Website &amp; Mobile App Development</a>
+          <a href="services/search-engine-optimization.html">Search Engine Optimization (SEO)</a>
+          <a href="services/social-media-marketing.html">Social Media Marketing</a>
+          <a href="services/genai-ai-agents-rag.html">GenAI, AI Agents &amp; RAG</a>
+          <a href="services/it-infrastructure-managed-services.html">IT Infrastructure &amp; Managed Services</a>
+        </div>
+      </div>
+    </div>
     <a href="product.html">Products</a>
     <a href="about.html">About</a>
     <a href="academic.html">Academic</a>
@@ -375,12 +470,13 @@
               performance testing, and business continuity.
             </p>
             <ul class="service-sub-list">
-              <li>VAPT Services (Web, API, Mobile, Network)</li>
+              <li>VAPT Services (Web, API, Mobile, Network, LLM)</li>
               <li>Manage SOC</li>
               <li>DFRA</li>
               <li>Performance Testing</li>
               <li>Ransomware Readiness Assessment (RRA)</li>
               <li>Source code</li>
+              <li>CLOUD SECURITY ASSESSMENT</li>
             </ul>
             <a class="btn btn-outline btn-sm" href="service.html#cyber-security">Explore Cyber Security &rarr;</a>
           </article>
@@ -648,62 +744,95 @@
           <div class="divider"></div>
         </div>
 
-        <div class="client-sectors reveal">
-          <span class="badge">Law Enforcement Agencies</span>
-          <span class="badge">Government Bodies</span>
-          <span class="badge">Banking &amp; Financial Institutions</span>
-          <span class="badge">Corporate Enterprises</span>
-        </div>
-
         <div class="client-logos-grid reveal">
+          <!-- International Clients (4) -->
+          <div class="client-logo-card" tabindex="0" data-company="Tosop Limited" data-country="Nigeria"
+            data-services="Digital Forensics &amp; Incident Response">
+            <img src="assets/images/clients/sectors/international/tosop-limited.png" alt="Tosop Limited logo"
+              width="149" height="210" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="ThoughtStorm Incorporated" data-country="Canada"
+            data-services="ISO 27001, SOC 2 Type II &amp; VAPT">
+            <img src="assets/images/clients/sectors/international/thoughtstorm-incorporated.png"
+              alt="ThoughtStorm Incorporated logo" width="180" height="120" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="WeSoar Middle East DMCC" data-country="Dubai"
+            data-services="ISO 27001, SOC 2 Type II &amp; VAPT">
+            <img src="assets/images/clients/sectors/international/wesoar-middle-east-dmcc.png"
+              alt="WeSoar Middle East DMCC logo" width="420" height="90" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Fordefence Information Technology and Consultancy"
+            data-country="Turkey" data-services="Digital Forensic Training">
+            <img src="assets/images/clients/sectors/international/fordefence-information-technology-and-consultancy.png"
+              alt="Fordefence Information Technology and Consultancy logo" width="205" height="108" loading="lazy"
+              decoding="async">
+          </div>
+
+          <!-- Domestic Clients (12) -->
+          <div class="client-logo-card" tabindex="0" data-company="ALP Nishikawa Private Limited" data-city="Gurugram"
+            data-services="ISO 27001">
+            <img src="assets/images/clients/sectors/corporate/alp-nishikawa-private-limited.png"
+              alt="ALP Nishikawa Private Limited logo" width="246" height="126" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Zim Laboratories" data-city="Nagpur"
+            data-services="Performance Testing">
+            <img src="assets/images/clients/sectors/corporate/zim-laboratories.png" alt="Zim Laboratories logo"
+              width="213" height="129" loading="lazy" decoding="async">
+          </div>
           <div class="client-logo-card" tabindex="0" data-company="Azmarq Technovation Pvt Ltd" data-city="Noida"
             data-services="VAPT, API Security testing, Cloud Security Assessment, Source Code Review, SAR-DL Audit, ISO 27001, ISO 9001, DPDP Act 2023 &amp; SOC 2 Type II">
-            <img src="assets/images/clients/1.png" alt="Azmarq Technovation Pvt Ltd logo" width="177" height="53"
-              loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="ThoughtStorm Incorporated" data-country="Canada"
-            data-services="ISO 27001, SOC 2 Type II &amp; VAPT"><img src="assets/images/clients/2.png"
-              alt="ThoughtStorm Incorporated logo" width="213" height="63" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="HonchoMinds PVT LTD" data-city="Pune"
-            data-services="ISO 27001 &amp; ISO 9001"><img src="assets/images/clients/3.png"
-              alt="HonchoMinds PVT LTD logo" width="216" height="53" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="Prevoyance IT Solutions Private Limited"
-            data-city="Nagpur" data-services="ISO 27001 &amp; ISO 9001"><img src="assets/images/clients/4.png"
-              alt="Prevoyance IT Solutions Private Limited logo" width="141" height="100" loading="lazy"
-              decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="ALP Nishikawa Private Limited" data-city="Gurugram"
-            data-services="ISO 27001"><img src="assets/images/clients/5.png" alt="ALP Nishikawa Private Limited logo"
-              width="170" height="117" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="Vyavsayik Sahakari Bank Limited (Raipur)"
-            data-city="Raipur" data-services="Cyber Security Audit (IS Audit &amp; Network VAPT)"><img
-              src="assets/images/clients/6.png" alt="Vyavsayik Sahakari Bank Limited (Raipur) logo" width="200"
-              height="120" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="GST Department" data-city="Amravati"
-            data-services="GST Audit"><img src="assets/images/clients/7.jpg" alt="GST Department logo" width="200"
-              height="120" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="ALP Aeroflex India Pvt. Ltd." data-city="Gurugram"
-            data-services="ISO 27001"><img src="assets/images/clients/8.png" alt="ALP Aeroflex India Pvt. Ltd. logo"
-              width="134" height="111" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="Shikshak Sahakari Bank Ltd." data-city="Nagpur"
-            data-services="Cyber Security Audit (IS Audit &amp; Network VAPT) &amp; Gap Assessment"><img
-              src="assets/images/clients/9.png" alt="Shikshak Sahakari Bank Ltd. logo" width="200" height="120"
-              loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="नागपूर शहर पोलीस" data-city="Nagpur"
-            data-services="सद्रक्षणाय खलनिग्रणाय"><img src="assets/images/clients/10.png"
-              alt="नागपूर शहर पोलीस (Nagpur City Police) logo" width="200" height="120" loading="lazy" decoding="async">
+            <img src="assets/images/clients/sectors/corporate/azmarq-technovation-pvt-ltd.png"
+              alt="Azmarq Technovation Pvt Ltd logo" width="640" height="167" loading="lazy" decoding="async">
           </div>
-          <div class="client-logo-card" tabindex="0" data-company="Cyber Police Department, Madhya Pradesh"
-            data-city="Bhopal" data-services="Digital Forensics Training"><img src="assets/images/clients/11.png"
-              alt="Cyber Police Department, Madhya Pradesh logo" width="200" height="120" loading="lazy"
-              decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="Maharashtra Police Department" data-city="Nagpur"
-            data-services="Digital Forensic Training"><img src="assets/images/clients/12.png"
-              alt="Maharashtra Police Department logo" width="200" height="120" loading="lazy" decoding="async"></div>
+          <div class="client-logo-card" tabindex="0" data-company="MAHAJYOTI" data-city="Nagpur"
+            data-services="Web VAPT, Network VAPT &amp; ISO 27001">
+            <img src="assets/images/clients/sectors/government/mahajyoti.png" alt="MAHAJYOTI logo" width="424"
+              height="225" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Novasys Greenergy Limited" data-city="Nagpur"
+            data-services="Ransomware Investigation, Network Setup">
+            <img src="assets/images/clients/sectors/corporate/novasys-greenergy-limited.png"
+              alt="Novasys Greenergy Limited logo" width="313" height="106" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="National Cancer Institute (NCI)" data-city="Nagpur"
+            data-services="Data Theft Investigation">
+            <img src="assets/images/clients/sectors/corporate/national-cancer-institute.png"
+              alt="National Cancer Institute (NCI) logo" width="240" height="84" loading="lazy" decoding="async">
+          </div>
           <div class="client-logo-card" tabindex="0" data-company="Maha Metro" data-city="Nagpur"
-            data-services="Web VAPT"><img src="assets/images/clients/13.png" alt="Maha Metro logo" width="200"
-              height="120" loading="lazy" decoding="async"></div>
-          <div class="client-logo-card" tabindex="0" data-company="Railway Protection Force (RPF)" data-city="Nagpur"
-            data-services="Digital Forensic Investigation"><img src="assets/images/clients/14.jpg"
-              alt="Railway Protection Force (RPF) logo" width="200" height="120" loading="lazy" decoding="async"></div>
+            data-services="Web VAPT">
+            <img src="assets/images/clients/sectors/government/maha-metro.png" alt="Maha Metro logo" width="308"
+              height="142" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0"
+            data-company="Jawaharlal Nehru Aluminium Research Development and Design Centre (JNARDDC)" data-city="Nagpur"
+            data-services="Web VAPT">
+            <img
+              src="assets/images/clients/sectors/government/jawaharlal-nehru-aluminium-research-development-and-design-centre-jnarddc.png"
+              alt="Jawaharlal Nehru Aluminium Research Development and Design Centre (JNARDDC) logo" width="194"
+              height="146" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Vyavsayik Sahakari Bank Limited (Raipur)"
+            data-city="Raipur" data-services="Cyber Security Audit (IS Audit &amp; Network VAPT)">
+            <img src="assets/images/clients/sectors/financial/vyavsayik-sahakari-bank-limited-raipur.png"
+              alt="Vyavsayik Sahakari Bank Limited (Raipur) logo" width="447" height="447" loading="lazy"
+              decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="GST Department" data-city="Amravati"
+            data-services="GST Audit">
+            <img src="assets/images/clients/sectors/government/gst-department.png" alt="GST Department logo"
+              width="168" height="168" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Income Tax Department" data-city="Nagpur"
+            data-services="Digital Forensic Investigation">
+            <img src="assets/images/clients/sectors/government/income-tax-department.png"
+              alt="Income Tax Department logo" width="344" height="235" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo-card" tabindex="0" data-company="Maharashtra Police Department" data-city="Nagpur"
+            data-services="Digital Forensic Training">
+            <img src="assets/images/clients/sectors/government/maharashtra-police-department.png"
+              alt="Maharashtra Police Department logo" width="239" height="173" loading="lazy" decoding="async">
+          </div>
         </div>
 
         <div class="client-showcase-action">
@@ -815,6 +944,7 @@
             <li><a href="product.html#compliancebridge">ComplianceBridge</a></li>
             <li><a href="product.html#cybersecurity-toolkit">Security Toolkit</a></li>
             <li><a href="product.html#cyberforensics-toolkit">Forensics Toolkit</a></li>
+            <li><a href="product.html#svvpm-lms">Learning Management System</a></li>
           </ul>
         </div>
 

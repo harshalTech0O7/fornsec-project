@@ -1,0 +1,66 @@
+.ir-hero .cfi-hero-copy {
+  max-width: 620px;
+}
+
+.ir-hero .cfi-hero-image img {
+  object-position: 76% 52%;
+}
+
+.ir-ticker .cfi-ticker-group li { padding: 0; }
+
+.ir-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.ir-ticker .cfi-ticker-group li .ir-pill { color: inherit; text-shadow: none; }
+.ir-pill[data-active] { background: rgb(0 210 255 / 9%); }
+.ir-pill:focus-visible { outline: 2px solid #00d2ff; outline-offset: 2px; }
+
+/* Keep every real button visible when navigating the ticker by keyboard. */
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-window {
+  mask-image: none;
+  padding-inline: 12px;
+}
+
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-track {
+  width: auto;
+  animation: none;
+}
+
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-group {
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-group li { margin: 0; }
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-group[aria-hidden] { display: none; }
+.ir-ticker:has(.ir-pill:focus-visible) .cfi-ticker-control { opacity: .6; }
+
+.ir-incidents {
+  background: #091728;
+  border-bottom: 1px solid var(--cfi-line);
+}
+
+.ir-impact {
+  min-height: 46px;
+  padding-block: 10px;
+  color: #c7d8e8;
+  font: .84rem/1.6 ui-monospace, Consolas, monospace;
+}
+
+.ir-impact strong { color: #78e5fa; }
+
+@media (max-width: 760px) {
+  .ir-hero .cfi-hero-image img {
+    object-position: 50% 53%;
+  }
+
+}

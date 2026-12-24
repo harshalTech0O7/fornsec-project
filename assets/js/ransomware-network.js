@@ -1,0 +1,280 @@
+const labels = [
+  { text: 'Endpoints', desktop: [.57, .18], mobile: [.07, .16] },
+  { text: 'Sandbox', desktop: [.65, .28], mobile: [.51, .18] },
+  { text: 'SMB Shares', desktop: [.83, .21], mobile: [.06, .38] },
+  { text: 'IOCs', desktop: [.91, .31], mobile: [.57, .38] },
+  { text: 'Active Directory', desktop: [.67, .59], mobile: [.09, .60] },
+  { text: 'Chain of Custody', desktop: [.75, .70], mobile: [.48, .61] },
+  { text: 'RDP / VPN', desktop: [.86, .54], mobile: [.08, .84] },
+  { text: 'Backup Vault', desktop: [.92, .67], mobile: [.51, .84] },
+];
+
+const repelRadius = 130;
+const connectionDistance = 150;
+const cursorDistance = 100;
+const calloutGap = 15;
+const litigationLabels = [
+  { text: 'Chain of Custody', desktop: [.63, .57], mobile: [.10, .43] },
+  { text: 'Hash Verification', desktop: [.80, .72], mobile: [.50, .72] },
+];
+const forensicLabels = [
+  ...labels,
+  { text: 'Memory Dump', desktop: [.60, .43], mobile: [.07, .47] },
+  { text: 'Packet Capture', desktop: [.72, .83], mobile: [.47, .93] },
+];
+const labelPresets = {
+  litigation: litigationLabels,
+  forensic: forensicLabels,
+};
+const tickDuration = 1000 / 60;
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayout = window.matchMedia('(max-width: 760px)');
+const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+function reflectAxis(node, position, impulse, drift, min, max) {
+  if (node[position] < min) {
+    node[position] = min;
+    node[impulse] = Math.abs(node[impulse]) * .48;
+    node[drift] = Math.abs(node[drift]);
+  } else if (node[position] > max) {
+    node[position] = max;
+    node[impulse] = -Math.abs(node[impulse]) * .48;
+    node[drift] = -Math.abs(node[drift]);
+  }
+}
+
+function startNetwork(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const hero = canvas.closest('.cfi-hero');
+  const artwork = hero.querySelector('.cfi-hero-image');
+  const evidenceLabels = labelPresets[canvas.dataset.callouts] ?? labels;
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+  let callouts = [];
+  let calloutTop = 0;
+  let frame = 0;
+  let previousTime = 0;
+  let visible = false;
+  let elapsed = 0;
+  const mouse = { x: null, y: null, clientX: 0, clientY: 0, inside: false };
+
+  function update() {
+    for (const node of nodes) {
+      const dx = node.x - mouse.x;
+      const dy = node.y - mouse.y;
+      const distance = mouse.x === null ? Infinity : Math.hypot(dx, dy);
+      const force = Math.max(0, (repelRadius - distance) / repelRadius);
+      if (force > 0) {
+        const directionX = distance > .01 ? dx / distance : Math.cos(node.angle);
+        const directionY = distance > .01 ? dy / distance : Math.sin(node.angle);
+        node.vx += directionX * force * 1.5;
+        node.vy += directionY * force * 1.5;
+      }
+      if (node.label) {
+        node.vx += (node.homeX - node.x) * .009;
+        node.vy += (node.homeY - node.y) * .009;
+      }
+      node.vx *= .94;
+      node.vy *= .94;
+      // Cap the combined push so a close pass reads as a glide.
+      const speed = Math.hypot(node.vx, node.vy);
+      if (speed > 4.2) {
+        node.vx *= 4.2 / speed;
+        node.vy *= 4.2 / speed;
+      }
+      node.x += node.driftX + node.vx;
+      node.y += node.driftY + node.vy;
+      reflectAxis(node, 'x', 'vx', 'driftX', node.left, node.right);
+      reflectAxis(node, 'y', 'vy', 'driftY', node.top, node.bottom);
+      node.glow += (force - node.glow) * .16;
+    }
+  }
+
+  function line(x, y, endX, endY, alpha) {
+    ctx.strokeStyle = `rgba(0, 210, 255, ${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 1;
+    for (let index = 0; index < nodes.length; index++) {
+      const node = nodes[index];
+      for (let other = index + 1; other < nodes.length; other++) {
+        const neighbor = nodes[other];
+        const distance = Math.hypot(neighbor.x - node.x, neighbor.y - node.y);
+        if (distance >= connectionDistance) continue;
+        const alpha = (1 - distance / connectionDistance) * .45;
+        line(node.x, node.y, neighbor.x, neighbor.y, alpha * Math.min(node.visibility, neighbor.visibility));
+      }
+      if (mouse.x !== null && !motion.matches) {
+        const distance = Math.hypot(node.x - mouse.x, node.y - mouse.y);
+        if (distance < cursorDistance) {
+          line(mouse.x, mouse.y, node.x, node.y, (1 - distance / cursorDistance) * .12 * node.visibility);
+        }
+      }
+    }
+
+    ctx.font = '11px monospace';
+    ctx.textBaseline = 'middle';
+    for (const node of nodes) {
+      ctx.globalAlpha = node.label ? .92 : node.visibility;
+      ctx.fillStyle = node.label ? '#00d2ff' : '#385a75';
+      ctx.shadowBlur = node.label ? 10 + node.glow * 6 : 0;
+      ctx.shadowColor = '#00d2ff';
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, node.label ? 4.5 : 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+    drawCallouts();
+  }
+
+  function drawCallouts() {
+    // Preserve a stable label order and reserve a full row for every label.
+    // A reverse pass keeps the last row inside the canvas after repulsion.
+    let nextY = calloutTop;
+    for (const node of callouts) {
+      node.labelY = Math.max(node.y, nextY);
+      nextY = node.labelY + calloutGap;
+    }
+    let maxY = height - 8;
+    for (let index = callouts.length - 1; index >= 0; index--) {
+      const node = callouts[index];
+      node.labelY = Math.min(node.labelY, maxY);
+      maxY = node.labelY - calloutGap;
+    }
+
+    for (const node of callouts) {
+      const labelWidth = ctx.measureText(node.label).width;
+      const right = node.homeX + 14 + labelWidth < width - 6;
+      const labelX = clamp(right ? node.x + 10 : node.x - labelWidth - 10, 4, width - labelWidth - 4);
+      const labelY = node.labelY;
+      if (Math.abs(labelY - node.y) > 5) {
+        ctx.lineWidth = 1;
+        line(node.x, node.y, right ? labelX - 3 : labelX + labelWidth + 3, labelY, .28);
+      }
+      ctx.strokeStyle = 'rgba(7, 11, 20, .9)';
+      ctx.lineWidth = 3;
+      ctx.strokeText(node.label, labelX, labelY);
+      ctx.fillStyle = node.glow > .3 ? '#e1faff' : '#a5c1d6';
+      ctx.fillText(node.label, labelX, labelY);
+    }
+  }
+
+  function render(time) {
+    frame = 0;
+    if (!motion.matches) {
+      elapsed += previousTime ? Math.min(time - previousTime, tickDuration * 3) : tickDuration;
+      previousTime = time;
+      while (elapsed >= tickDuration) {
+        update();
+        elapsed -= tickDuration;
+      }
+    }
+    draw();
+    if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render);
+  }
+
+  function schedule() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = previousTime = elapsed = 0;
+    if (visible && width && height && !document.hidden) frame = requestAnimationFrame(render);
+  }
+
+  function createNode(x, y, index, bounds, label = '') {
+    const angle = index * 2.39996;
+    return {
+      ...bounds, x, y, homeX: x, homeY: y, angle, label, vx: 0, vy: 0, glow: 0,
+      driftX: Math.cos(angle) * .24,
+      driftY: Math.sin(angle) * .2,
+      visibility: label ? 1 : x < width * .47 && y < height * .76 ? .19 : .62,
+    };
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    if (!width || !height) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const compact = mobileLayout.matches;
+    const image = artwork.getBoundingClientRect();
+    const imageTop = compact ? Math.max(6, image.top - bounds.top) : 0;
+    const imageHeight = compact ? image.height : height;
+    calloutTop = Math.min(imageTop + 8, Math.max(8, height - 8 - (evidenceLabels.length - 1) * calloutGap));
+    nodes = evidenceLabels.map(({ text, desktop, mobile }, index) => {
+      const [x, y] = compact ? mobile : desktop;
+      const startX = x * width;
+      const startY = imageTop + y * imageHeight;
+      // Keep each label close to its evidence cluster as it drifts.
+      return createNode(startX, startY, index, {
+        left: Math.max(compact ? 8 : width * .50, startX - 58),
+        right: Math.min(width - 9, startX + 58),
+        top: Math.max(8, imageTop + 6, startY - 45),
+        bottom: Math.min(height - 8, startY + 45),
+      }, text);
+    });
+    callouts = nodes.slice().sort((first, second) => first.homeY - second.homeY);
+
+    const count = compact ? 21 : 39;
+    for (let index = 0; index < count; index++) {
+      const x = (.04 + (index * .618 % 1) * .92) * width;
+      const y = (.06 + (index * .414 % 1) * .88) * height;
+      nodes.push(createNode(x, y, index + evidenceLabels.length, {
+        left: 4, right: width - 4, top: 4, bottom: height - 4,
+      }));
+    }
+    locateMouse();
+    schedule();
+  }
+
+  function clearMouse() {
+    mouse.inside = false;
+    mouse.x = mouse.y = null;
+  }
+
+  function locateMouse() {
+    if (!mouse.inside) return;
+    const bounds = canvas.getBoundingClientRect();
+    const x = mouse.clientX - bounds.left;
+    const y = mouse.clientY - bounds.top;
+    const insideBounds = x >= 0 && x <= width && y >= 0 && y <= height;
+    mouse.x = insideBounds ? x : null;
+    mouse.y = insideBounds ? y : null;
+  }
+
+  hero.addEventListener('mousemove', event => {
+    mouse.clientX = event.clientX;
+    mouse.clientY = event.clientY;
+    mouse.inside = true;
+    locateMouse();
+  }, { passive: true });
+  hero.addEventListener('mouseleave', clearMouse);
+  window.addEventListener('scroll', locateMouse, { passive: true });
+  window.addEventListener('blur', clearMouse);
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) clearMouse();
+    schedule();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearMouse();
+    schedule();
+  });
+  motion.addEventListener('change', schedule);
+}
+
+const canvas = document.querySelector('#node-canvas');
+if (canvas) startNetwork(canvas);

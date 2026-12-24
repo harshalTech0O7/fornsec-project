@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Forensic Investigation | FORnSEC Solutions</title>
+  <meta name="description" content="Digital evidence collection, computer and mobile forensics, cloud and email analysis, and forensic reporting from FORnSEC.">
+  <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/css/shared.css?v=20261223a">
+  <link rel="canonical" href="https://fornsec.in/services/cyber-forensic-investigation.html">
+  <link rel="stylesheet" href="../assets/css/corporate-fraud-investigation.css?v=9">
+  <link rel="stylesheet" href="../assets/css/ransomware-investigation.css?v=3">
+  <link rel="stylesheet" href="../assets/css/ir-forensics-retainer.css?v=4">
+  <link rel="stylesheet" href="../assets/css/legal-litigation-support.css?v=2">
+  <link rel="stylesheet" href="../assets/css/cyber-forensic-investigation.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="../index.html" aria-label="FORnSEC Solutions Home">
+        <img src="../assets/images/fornsec-logo-optimized.png" alt="FORnSEC Solutions Pvt. Ltd." width="170" height="57" decoding="async">
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <div class="nav-dropdown">
+          <a class="nav-link" href="../service.html">Services <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <ul class="nav-dropdown-menu" aria-label="Services categories">
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="../service.html#compliance-audit">Compliance &amp; GRC Service <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="../services/dpdp-act-2023.html">DPDP Act 2023 Compliance</a></li>
+                <li><a href="../services/iso-27001.html">ISO 27001 Compliance</a></li>
+                <li><a href="../services/iso-9001.html">ISO 9001 Compliance</a></li>
+                <li><a href="../services/gdpr-compliance.html">GDPR Compliance</a></li>
+                <li><a href="../services/hipaa-compliance.html">HIPAA Compliance</a></li>
+                <li><a href="../services/soc-2-compliance.html">SOC 2 Compliance</a></li>
+                <li><a href="../services/pci-dss-compliance.html">PCI DSS Compliance</a></li>
+                <li><a href="../services/sar-dl-system-audit.html">SAR-DL System Audit</a></li>
+                <li><a href="../services/cyber-security-audit.html">Cyber Security Audit</a></li>
+                <li><a href="../services/bcp-dr-compliance.html">BCP &amp; DR Compliance</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="../service.html#cyber-forensic">Cyber Forensic <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="../services/cyber-forensic-investigation.html">Cyber Forensic Investigation</a></li>
+                <li><a href="../services/corporate-fraud-investigation.html">Corporate Fraud Investigation</a></li>
+                <li><a href="../services/ransomware-investigation.html">Ransomware Investigation</a></li>
+                <li><a href="../services/ir-forensics-retainer.html">IR Forensics Retainer</a></li>
+                <li><a href="../services/legal-litigation-support.html">Legal Litigation Support</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="../service.html#cyber-security">Cyber Security <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="../services/vapt-services.html">VAPT Services</a></li>
+                <li><a href="../services/source-code-review.html">Source Code Review</a></li>
+                <li><a href="../services/performance-testing.html">Performance Testing</a></li>
+                <li><a href="../services/cloud-security-assessment.html">Cloud Security Assessment</a></li>
+                <li><a href="../services/soc-services.html">SOC Services</a></li>
+                <li><a href="../services/ransomware-readiness.html">Ransomware Readiness Assessment (RRA)</a></li>
+                <li><a href="../services/dfra-readiness.html">DFRA (Digital Forensics Readiness Assessment)</a></li>
+              </ul>
+            </li>
+            <li class="nav-dropdown-item">
+              <a class="nav-dropdown-trigger" href="../service.html#it-digital-marketing">IT &amp; Digital Marketing <span aria-hidden="true">&#9656;</span></a>
+              <ul class="nav-submenu">
+                <li><a href="../services/website-mobile-app-development.html">Website &amp; Mobile App Development</a></li>
+                <li><a href="../services/search-engine-optimization.html">Search Engine Optimization (SEO)</a></li>
+                <li><a href="../services/social-media-marketing.html">Social Media Marketing</a></li>
+                <li><a href="../services/genai-ai-agents-rag.html">GenAI, AI Agents &amp; RAG</a></li>
+                <li><a href="../services/it-infrastructure-managed-services.html">IT Infrastructure &amp; Managed Services</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <a class="nav-link" href="../product.html">Products</a>
+        <a class="nav-link" href="../about.html">About</a>
+        <a class="nav-link" href="../academic.html">Academic</a>
+        <a class="nav-link" href="../client.html">Clients</a>
+      </nav>
+
+      <a class="nav-cta nav-cta-desktop" href="../consultation.html">Contact Us</a>
+
+      <button class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <a href="../index.html">Home</a>
+    <div class="mobile-services-group">
+      <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-main">Services <span>+</span></button>
+      <div class="mobile-sub-list" id="mobile-svc-main">
+        <a href="../service.html">All Services Overview</a>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-1">Compliance &amp; GRC Service <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-1">
+          <a href="../services/dpdp-act-2023.html">DPDP Act 2023 Compliance</a>
+          <a href="../services/iso-27001.html">ISO 27001 Compliance</a>
+          <a href="../services/iso-9001.html">ISO 9001 Compliance</a>
+          <a href="../services/gdpr-compliance.html">GDPR Compliance</a>
+          <a href="../services/hipaa-compliance.html">HIPAA Compliance</a>
+          <a href="../services/soc-2-compliance.html">SOC 2 Compliance</a>
+          <a href="../services/pci-dss-compliance.html">PCI DSS Compliance</a>
+          <a href="../services/sar-dl-system-audit.html">SAR-DL System Audit</a>
+          <a href="../services/cyber-security-audit.html">Cyber Security Audit</a>
+          <a href="../services/bcp-dr-compliance.html">BCP &amp; DR Compliance</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-2">Cyber Forensic <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-2">
+          <a href="../services/cyber-forensic-investigation.html">Cyber Forensic Investigation</a>
+          <a href="../services/corporate-fraud-investigation.html">Corporate Fraud Investigation</a>
+          <a href="../services/ransomware-investigation.html">Ransomware Investigation</a>
+          <a href="../services/ir-forensics-retainer.html">IR Forensics Retainer</a>
+          <a href="../services/legal-litigation-support.html">Legal Litigation Support</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-3">Cyber Security <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-3">
+          <a href="../services/vapt-services.html">VAPT Services</a>
+          <a href="../services/source-code-review.html">Source Code Review</a>
+          <a href="../services/performance-testing.html">Performance Testing</a>
+          <a href="../services/cloud-security-assessment.html">Cloud Security Assessment</a>
+          <a href="../services/soc-services.html">SOC Services</a>
+          <a href="../services/ransomware-readiness.html">Ransomware Readiness Assessment (RRA)</a>
+          <a href="../services/dfra-readiness.html">DFRA (Digital Forensics Readiness Assessment)</a>
+        </div>
+        <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="mobile-svc-cat-4">IT &amp; Digital Marketing <span>+</span></button>
+        <div class="mobile-sub-list" id="mobile-svc-cat-4">
+          <a href="../services/website-mobile-app-development.html">Website &amp; Mobile App Development</a>
+          <a href="../services/search-engine-optimization.html">Search Engine Optimization (SEO)</a>
+          <a href="../services/social-media-marketing.html">Social Media Marketing</a>
+          <a href="../services/genai-ai-agents-rag.html">GenAI, AI Agents &amp; RAG</a>
+          <a href="../services/it-infrastructure-managed-services.html">IT Infrastructure &amp; Managed Services</a>
+        </div>
+      </div>
+    </div>
+    <a href="../product.html">Products</a>
+    <a href="../about.html">About</a>
+    <a href="../academic.html">Academic</a>
+    <a href="../client.html">Clients</a>
+    <a href="../consultation.html" class="nav-cta mobile-nav-cta">Get Consultation</a>
+  </nav>
+
+  <main id="main-content" class="cfi-page cf-page">
+    <section class="cfi-hero ri-hero cf-hero" aria-labelledby="cf-title">
+      <canvas id="node-canvas" class="cfi-network ri-network" data-callouts="forensic" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span>
+          <a href="../service.html#cyber-forensic">Cyber Forensic</a><span aria-hidden="true">&rsaquo;</span>
+          <span aria-current="page">Cyber Forensic Investigation</span>
+        </nav>
+        <div class="cfi-hero-layout">
+          <div class="cfi-hero-copy">
+            <h1 id="cf-title">Cyber Forensic <em>Investigation</em></h1>
+            <p class="cf-tagline">Digital Evidence. Legal Integrity. Judicial Confidence.</p>
+            <p>We collect, preserve and analyse evidence from digital devices and systems, then prepare findings that can be presented and explained in court.</p>
+            <div class="cfi-actions">
+              <a class="btn btn-primary" href="../consultation.html">Request forensic review <span aria-hidden="true">&nearr;</span></a>
+              <a class="cfi-link" href="#scope">Explore cyber forensics <span aria-hidden="true">&darr;</span></a>
+            </div>
+          </div>
+          <picture class="cfi-hero-image ri-hero-image">
+            <source media="(max-width: 760px)" srcset="../assets/images/cyber-forensic-lab-mobile.webp">
+            <img src="../assets/images/cyber-forensic-lab.webp" width="1536" height="1024" alt="" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <div class="ir-incidents">
+      <div class="cfi-ticker ir-ticker" role="group" aria-label="Forensic evidence risks and impacts">
+        <div class="cfi-ticker-window">
+          <div class="cfi-ticker-track">
+            <ul class="cfi-ticker-group" role="list">
+              <li><button class="ir-pill" type="button" data-incident="0" data-impact="compare sign-in, account and device records to establish who accessed what and when."><span aria-hidden="true">#</span> unauthorized access</button></li>
+              <li><button class="ir-pill" type="button" data-incident="1" data-impact="review endpoint records for signs of recurring activity and when it first appeared."><span aria-hidden="true">#</span> malware persistence</button></li>
+              <li><button class="ir-pill" type="button" data-incident="2" data-impact="compare activity from built-in tools with normal administrative use."><span aria-hidden="true">#</span> living-off-the-land</button></li>
+              <li><button class="ir-pill" type="button" data-incident="3" data-impact="compare available copies and independent records to reconstruct gaps left by deleted or overwritten evidence."><span aria-hidden="true">#</span> anti-forensic wiping</button></li>
+              <li><button class="ir-pill" type="button" data-incident="4" data-impact="trace unusual logins and session changes to establish which accounts were affected."><span aria-hidden="true">#</span> credential theft</button></li>
+              <li><button class="ir-pill" type="button" data-incident="5" data-impact="correlate disk, memory and activity records to scope changes on the device."><span aria-hidden="true">#</span> compromised endpoint</button></li>
+              <li><button class="ir-pill" type="button" data-incident="6" data-impact="compare packet captures and network logs to trace suspicious connections."><span aria-hidden="true">#</span> network intrusion</button></li>
+              <li><button class="ir-pill" type="button" data-incident="7" data-impact="check hashes, metadata and custody records for unexplained changes."><span aria-hidden="true">#</span> evidence tampering</button></li>
+            </ul>
+            <ul class="cfi-ticker-group" aria-hidden="true">
+              <li><span class="ir-pill" data-incident="0"><span>#</span> unauthorized access</span></li>
+              <li><span class="ir-pill" data-incident="1"><span>#</span> malware persistence</span></li>
+              <li><span class="ir-pill" data-incident="2"><span>#</span> living-off-the-land</span></li>
+              <li><span class="ir-pill" data-incident="3"><span>#</span> anti-forensic wiping</span></li>
+              <li><span class="ir-pill" data-incident="4"><span>#</span> credential theft</span></li>
+              <li><span class="ir-pill" data-incident="5"><span>#</span> compromised endpoint</span></li>
+              <li><span class="ir-pill" data-incident="6"><span>#</span> network intrusion</span></li>
+              <li><span class="ir-pill" data-incident="7"><span>#</span> evidence tampering</span></li>
+            </ul>
+          </div>
+        </div>
+        <button class="cfi-ticker-control" type="button" aria-label="Pause forensic evidence ticker" aria-pressed="false" hidden>
+          <span aria-hidden="true">Ⅱ</span>
+        </button>
+      </div>
+      <p class="container ir-impact" role="status" aria-atomic="true">
+        <strong>unauthorized access</strong> <span aria-hidden="true">—</span>
+        <span class="ir-impact-description">compare sign-in, account and device records to establish who accessed what and when.</span>
+      </p>
+    </div>
+
+    <section class="cfi-scope cfi-section ri-scope" id="scope" aria-labelledby="cf-scope-title">
+      <div class="container cfi-scope-layout">
+        <div class="cfi-scope-intro">
+          <h2 id="cf-scope-title">What evidence do you <em>need to examine?</em></h2>
+          <p>Choose a service to see what we cover and how we investigate it.</p>
+          <nav class="cfi-section-nav" aria-label="On this page">
+            <a href="#process">Investigation process <span aria-hidden="true">&darr;</span></a>
+            <a href="#toolkit">Forensic toolkit <span aria-hidden="true">&darr;</span></a>
+            <a href="#why-fornsec">Why FORnSEC <span aria-hidden="true">&darr;</span></a>
+          </nav>
+        </div>
+        <div class="cfi-cases">
+          <details class="cfi-case legal-spotlight" id="computer-forensics" name="cyber-forensic-services" open>
+            <summary>
+              <span class="ri-case-number">6.1</span>
+              <span>Computer &amp; Laptop Forensics</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Computers, laptops, hard disks, SSDs and USB drives. Deleted files, browsing history, USB connections and user activity.</dd></div>
+                <div><dt>What we do</dt><dd>Create a forensic image of the device, recover deleted files, and trace what was copied, opened or deleted, and by whom.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="mobile-forensics" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.2</span>
+              <span>Mobile Device Forensics</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Android phones, iPhones and tablets. Calls, SMS, WhatsApp chats, photos, app data, location and deleted data.</dd></div>
+                <div><dt>What we do</dt><dd>Extract data using tools like Cellebrite UFED, Magnet AXIOM and Oxygen Forensics, and rebuild communication and location timelines.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="cloud-email-forensics" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.3</span>
+              <span>Cloud &amp; Email Forensics</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Email accounts, cloud storage and SaaS platforms. Email headers, login logs, file sharing and account changes.</dd></div>
+                <div><dt>What we do</dt><dd>Analyse headers and logs to find spoofing, unauthorised access or data sharing, and establish who sent, accessed or shared what.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="evidence-preservation" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.4</span>
+              <span>Digital Evidence Collection &amp; Preservation</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Laptops, servers, phones and storage media that must be secured as evidence.</dd></div>
+                <div><dt>What we do</dt><dd>Make exact copies with write blockers, record hash values and chain of custody, and store evidence securely for court.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="malware-ransomware" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.5</span>
+              <span>Malware &amp; Ransomware Investigation</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Virus, spyware and ransomware infections on computers, servers and networks. Suspicious files, emails and links.</dd></div>
+                <div><dt>What we do</dt><dd>Find how the attack entered and spread, what data was encrypted or stolen, and advise on containment and prevention.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="insider-fraud" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.6</span>
+              <span>Insider Threat &amp; Fraud Investigation</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Employees or partners misusing access: data theft, leaks, payroll and vendor fraud, policy violations.</dd></div>
+                <div><dt>What we do</dt><dd>Review emails, chats, file access and logs to reconstruct what the person did and support disciplinary, civil or criminal action.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cfi-case legal-spotlight" id="forensic-reporting" name="cyber-forensic-services">
+            <summary>
+              <span class="ri-case-number">6.7</span>
+              <span>Forensic Reporting &amp; Expert Witness Support</span>
+              <span class="cfi-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="cfi-case-body cf-case-body">
+              <dl>
+                <div><dt>What we cover</dt><dd>Reports, certificates and testimony for police, courts, regulators and management, including Section 63 BSA certificates.</dd></div>
+                <div><dt>What we do</dt><dd>Prepare clear forensic reports, complete the expert portion of Section 63 BSA certificates where applicable, and explain findings in plain language as an expert witness.</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cfi-process cfi-section" id="process" aria-labelledby="cf-process-title">
+      <div class="container cfi-process-layout">
+        <div>
+          <h2 id="cf-process-title">From first call <em>to findings</em></h2>
+        </div>
+        <ol class="cfi-steps">
+          <li>
+            <span class="cfi-step-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Agree on the scope</h3>
+              <p>In a confidential discussion, we clarify what happened, which devices may be involved, and what you need for any legal proceedings.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cfi-step-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Preserve the evidence</h3>
+              <p>We collect digital evidence using write blockers and forensic methods that protect the original material.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cfi-step-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Reconstruct what happened</h3>
+              <p>We use industry certified tools to recover and examine evidence, then compare findings across sources.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cfi-step-number" aria-hidden="true">04</span>
+            <div>
+              <h3>Deliver the forensic report</h3>
+              <p>You receive a forensic report prepared for court. Expert witness testimony is available if needed.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cfi-section cfi-toolkit" id="toolkit" aria-labelledby="cf-toolkit-title">
+      <div class="container">
+        <header class="cfi-support-heading">
+          <span class="section-tag"><span aria-hidden="true">⚡</span> Our Toolkit</span>
+          <h2 id="cf-toolkit-title">Industry-Grade <em>Tools</em></h2>
+        </header>
+        <ul class="toolkit-grid" role="list">
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">🔍</span>
+            <span class="toolkit-name">EnCase Forensic</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">🛠️</span>
+            <span class="toolkit-name">FTK Toolkit</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">⚙️</span>
+            <span class="toolkit-name">Magnet AXIOM</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">💿</span>
+            <span class="toolkit-name">Autopsy</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">🔐</span>
+            <span class="toolkit-name">Cellebrite</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">🧬</span>
+            <span class="toolkit-name">Volatility</span>
+          </li>
+          <li class="toolkit-card legal-spotlight">
+            <span class="toolkit-icon" aria-hidden="true">🖥️</span>
+            <span class="toolkit-name">OSForensics</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cfi-section cfi-why" id="why-fornsec" aria-labelledby="cf-why-title">
+      <div class="container">
+        <header class="cfi-support-heading">
+          <span class="section-tag"><span aria-hidden="true">⚡</span> Why FORnSEC</span>
+          <h2 id="cf-why-title">Why <em>Choose Us</em></h2>
+        </header>
+        <ul class="why-grid" role="list">
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Certified Forensic Professionals</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>8+ Years of Experience</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Confidential &amp; Independent Investigations</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Legally Defensible Evidence</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Proven Investigation Frameworks</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Trusted by Corporate &amp; Legal Clients</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cfi-contact ri-contact" aria-labelledby="cf-contact-title">
+      <div class="container">
+        <div class="cfi-contact-panel">
+          <div>
+            <h2 id="cf-contact-title">Discuss your evidence</h2>
+            <p>Tell us what devices or records you have and what you need to establish.</p>
+          </div>
+          <a class="btn btn-primary" href="../consultation.html">Request a consultation <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" aria-label="FORnSEC Solutions Home">
+            <img class="footer-logo" src="../assets/images/2-Photoroom.png" alt="FORnSEC Solutions Pvt. Ltd." width="512"
+              height="172" decoding="async">
+          </a>
+          <p class="footer-brand-p">
+            ISO/IEC 27001:2022 and ISO 22301:2019 certified, GDPR-compliant cyber forensic and cyber security company.
+            Trusted by law enforcement agencies,
+            corporates, and individuals worldwide.
+          </p>
+          <div class="social-links" aria-label="Social Media Links">
+            <a class="social-link" href="https://www.youtube.com/channel/UC9NmivU81PpHDOhavsehriw/" target="_blank"
+              rel="noopener noreferrer" aria-label="YouTube">YT</a>
+            <a class="social-link" href="https://www.linkedin.com/in/fornsecsolutions/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+            <a class="social-link" href="https://twitter.com/FornsecS/" target="_blank" rel="noopener noreferrer"
+              aria-label="X">X</a>
+            <a class="social-link" href="https://www.facebook.com/fornsecsolutions/" target="_blank"
+              rel="noopener noreferrer" aria-label="Facebook">f</a>
+            <a class="social-link" href="https://www.instagram.com/fornsecsolutions/" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-h4">Services</h2>
+          <ul class="footer-col-ul">
+            <li><a href="../service.html#cyber-forensic">Cyber Forensic</a></li>
+            <li><a href="../service.html#cyber-security">Cyber Security</a></li>
+            <li><a href="../service.html#compliance-audit">Compliance Audit</a></li>
+            <li><a href="../service.html#it-digital-marketing">IT &amp; Digital Marketing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-h4">Products</h2>
+          <ul class="footer-col-ul">
+            <li><a href="../product.html#compliancebridge">ComplianceBridge</a></li>
+            <li><a href="../product.html#cybersecurity-toolkit">Security Toolkit</a></li>
+            <li><a href="../product.html#cyberforensics-toolkit">Forensics Toolkit</a></li>
+            <li><a href="../product.html#svvpm-lms">Learning Management System</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-h4">Company</h2>
+          <ul class="footer-col-ul">
+            <li><a href="../about.html">About FORnSEC</a></li>
+            <li><a href="../academic.html">Academic &amp; Training</a></li>
+            <li><a href="../client.html">Clients</a></li>
+            <li><a href="../consultation.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-h4">Contact</h2>
+          <ul class="footer-col-ul">
+            <li><a href="tel:+919923452012">+91-9923452012</a></li>
+            <li><a href="tel:+919021039722">+91-9021039722</a></li>
+            <li><a href="mailto:info@fornsec.in">info@fornsec.in</a></li>
+            <li><a href="https://fornsec.in/">www.fornsec.in</a></li>
+          </ul>
+        </div>
+
+
+      </div>
+
+      <nav class="footer-legal" aria-label="Legal">
+        <span class="footer-legal-label">Legal</span>
+        <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
+        <span class="footer-legal-sep" aria-hidden="true"></span>
+        <a href="../privacy-policy.html">Data Privacy Policy</a>
+        <span class="footer-legal-sep" aria-hidden="true"></span>
+        <a href="../cookie-policy.html">Cookie Policy</a>
+        <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie Preferences</button>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="text-cyan">FORnSEC Solutions Pvt. Ltd.</span> All rights reserved.</p>
+        <p>ISO/IEC 27001:2022 &middot; ISO 22301:2019 &middot; GDPR Certified &middot; Est. 2015</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" data-tooltip="Back to Top" aria-label="Back to Top">
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+
+  <a class="wa-float"
+    href="https://wa.me/9021039722?text=Hello%20FORnSEC%2C%20I%20need%20a%20confidential%20consultation."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat with FORnSEC on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path
+        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+      </path>
+    </svg>
+  </a>
+
+  <script type="module" src="../assets/js/main.js?v=20261223a"></script>
+  <script type="module" src="../assets/js/corporate-fraud-investigation.js?v=4"></script>
+  <script type="module" src="../assets/js/ir-forensics-retainer.js?v=2"></script>
+  <script type="module" src="../assets/js/ransomware-network.js?v=5"></script>
+</body>
+</html>

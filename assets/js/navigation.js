@@ -8,6 +8,7 @@ export function initNavigation() {
   const siteNav = document.querySelector('.site-nav');
 
   // Highlight active navigation link based on current page filename
+  const isServiceSubpage = window.location.pathname.includes('/services/');
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
   const normalizedCurrent = currentFile === 'main.html' ? 'index.html' : currentFile;
 
@@ -15,10 +16,21 @@ export function initNavigation() {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('http')) return;
     const linkFile = href.split('#')[0].split('/').pop() || 'index.html';
-    if (linkFile === normalizedCurrent) {
+    if (linkFile === normalizedCurrent || (isServiceSubpage && linkFile === 'service.html' && link.classList.contains('nav-link'))) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     }
+  });
+
+  document.querySelectorAll('.mobile-sub-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const list = targetId ? document.getElementById(targetId) : btn.nextElementSibling;
+      if (!list) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      list.classList.toggle('is-open', !expanded);
+    });
   });
 
   if (!menuBtn || !mobileNav || !siteNav) return;

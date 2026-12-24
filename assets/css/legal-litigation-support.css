@@ -1,0 +1,54 @@
+.legal-hero {
+  background: #070b14;
+}
+
+.legal-hero .cfi-hero-image img {
+  object-position: 74% 55%;
+}
+
+.legal-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.legal-toolkit .legal-tool {
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--cfi-line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 97% 0%, #14324d, transparent 70%), #0a192d;
+}
+
+.legal-tool h3 {
+  margin-bottom: 7px;
+  font: 700 1.48rem/1.2 var(--font-heading);
+}
+
+.legal-tool p { font-size: .91rem; }
+
+.legal-spotlight {
+  transition: border-color .22s, box-shadow .22s;
+}
+
+.legal-spotlight:hover,
+.legal-spotlight:focus-within {
+  border-color: #449cb8;
+  box-shadow: inset 0 0 22px rgb(0 210 255 / 8%), 0 0 20px rgb(0 210 255 / 13%);
+}
+
+.legal-spotlight[open] {
+  box-shadow: inset 3px 0 #3eddf4, 0 0 22px rgb(0 210 255 / 13%);
+}
+
+@media (max-width: 760px) {
+  .legal-hero .cfi-hero-image img { object-position: 50% 54%; }
+}
+
+@media (max-width: 560px) {
+  .legal-tool-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-spotlight { transition: none; }
+}

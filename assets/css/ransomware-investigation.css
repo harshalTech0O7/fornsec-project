@@ -1,0 +1,78 @@
+/* Ransomware artwork and case layout build on the Corporate Fraud page styles. */
+.ri-hero {
+  background: #070b14;
+}
+
+.ri-hero .ri-network {
+  background-image: linear-gradient(rgb(0 210 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 210 255 / 4%) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.ri-page .ri-hero-image {
+  overflow: hidden;
+}
+
+.ri-hero-image img {
+  object-position: 75% 54%;
+  animation: ri-image-settle 4s ease-out both;
+}
+
+.ri-hero-image::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 10% 0 12% 48%;
+  background: radial-gradient(ellipse at center, rgb(0 210 255 / 24%), transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: ri-rack-light 4.4s ease-in-out both;
+}
+
+.ri-scope {
+  background:
+    radial-gradient(ellipse at 8% 15%, rgb(7 95 140 / 29%), transparent 45%),
+    linear-gradient(155deg, #0b1c32, #071224);
+}
+
+.ri-scope .cfi-case summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.ri-scope .cfi-toggle { width: 32px; }
+
+.ri-case-number {
+  align-self: start;
+  margin-top: 2px;
+  padding: 5px 7px;
+  border: 1px solid var(--cfi-line);
+  border-radius: 6px;
+  background: #081628;
+  color: #77ddf2;
+  font: 600 .74rem/1.4 ui-monospace, Consolas, monospace;
+}
+
+.ri-contact {
+  padding-top: clamp(44px, 6vw, 80px);
+}
+
+@keyframes ri-image-settle {
+  from { transform: scale(1.025); }
+  to { transform: scale(1); }
+}
+
+@keyframes ri-rack-light {
+  0%, 100% { opacity: 0; transform: translateX(-9%); }
+  52% { opacity: .65; transform: translateX(4%); }
+}
+
+@media (max-width: 420px) {
+  .ri-scope .cfi-case summary { gap: 9px; }
+  .ri-scope .cfi-toggle { width: 27px; height: 27px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ri-hero-image img, .ri-hero-image::before { animation: none; }
+  .ri-hero-image::before { opacity: 0; }
+}

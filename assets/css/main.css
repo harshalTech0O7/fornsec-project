@@ -663,12 +663,13 @@
   min-height: 76px;
   padding: 14px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(248, 250, 252, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(4, 13, 31, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .client-logo-card[data-company] {
@@ -679,8 +680,9 @@
 .client-logo-card[data-company]:focus-visible {
   outline: none;
   transform: translateY(-3px);
-  border-color: var(--border-medium);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--brand-cyan);
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 197, 232, 0.22);
 }
 
 .client-logo-card img {
