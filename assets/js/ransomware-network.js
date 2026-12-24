@@ -12,10 +12,20 @@ const labels = [
 const repelRadius = 130;
 const connectionDistance = 150;
 const cursorDistance = 100;
+const calloutGap = 15;
 const litigationLabels = [
   { text: 'Chain of Custody', desktop: [.63, .57], mobile: [.10, .43] },
   { text: 'Hash Verification', desktop: [.80, .72], mobile: [.50, .72] },
 ];
+const forensicLabels = [
+  ...labels,
+  { text: 'Memory Dump', desktop: [.60, .43], mobile: [.07, .47] },
+  { text: 'Packet Capture', desktop: [.72, .83], mobile: [.47, .93] },
+];
+const labelPresets = {
+  litigation: litigationLabels,
+  forensic: forensicLabels,
+};
 const tickDuration = 1000 / 60;
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileLayout = window.matchMedia('(max-width: 760px)');
@@ -38,7 +48,7 @@ function startNetwork(canvas) {
   if (!ctx) return;
   const hero = canvas.closest('.cfi-hero');
   const artwork = hero.querySelector('.cfi-hero-image');
-  const evidenceLabels = canvas.dataset.callouts === 'litigation' ? litigationLabels : labels;
+  const evidenceLabels = labelPresets[canvas.dataset.callouts] ?? labels;
   let width = 0;
   let height = 0;
   let nodes = [];
@@ -127,19 +137,18 @@ function startNetwork(canvas) {
   }
 
   function drawCallouts() {
-    const gap = 15;
     // Preserve a stable label order and reserve a full row for every label.
     // A reverse pass keeps the last row inside the canvas after repulsion.
     let nextY = calloutTop;
     for (const node of callouts) {
       node.labelY = Math.max(node.y, nextY);
-      nextY = node.labelY + gap;
+      nextY = node.labelY + calloutGap;
     }
     let maxY = height - 8;
     for (let index = callouts.length - 1; index >= 0; index--) {
       const node = callouts[index];
       node.labelY = Math.min(node.labelY, maxY);
-      maxY = node.labelY - gap;
+      maxY = node.labelY - calloutGap;
     }
 
     for (const node of callouts) {
@@ -203,7 +212,7 @@ function startNetwork(canvas) {
     const image = artwork.getBoundingClientRect();
     const imageTop = compact ? Math.max(6, image.top - bounds.top) : 0;
     const imageHeight = compact ? image.height : height;
-    calloutTop = Math.min(imageTop + 8, Math.max(8, height - 8 - (evidenceLabels.length - 1) * 15));
+    calloutTop = Math.min(imageTop + 8, Math.max(8, height - 8 - (evidenceLabels.length - 1) * calloutGap));
     nodes = evidenceLabels.map(({ text, desktop, mobile }, index) => {
       const [x, y] = compact ? mobile : desktop;
       const startX = x * width;

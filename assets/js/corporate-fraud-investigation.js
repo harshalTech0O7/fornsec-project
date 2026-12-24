@@ -206,7 +206,7 @@ function initializeNetwork(canvas) {
   });
 }
 
-const canvas = document.querySelector('.cfi-network');
+const canvas = document.querySelector('.cfi-network:not(#node-canvas)');
 if (canvas) initializeNetwork(canvas);
 
 const pauseButton = document.querySelector('.cfi-ticker-control');
