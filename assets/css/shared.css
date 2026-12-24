@@ -774,15 +774,18 @@ body.nav-menu-open {
 
 .footer-col-ul a {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   font-size: 0.9375rem;
+  line-height: 1.45;
   color: var(--text-muted);
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .footer-col-ul a::before {
   content: '›';
+  flex-shrink: 0;
+  line-height: 1.45;
   color: var(--brand-cyan);
   font-weight: 700;
 }
@@ -2616,21 +2619,35 @@ a.details-link-chip:focus-visible {
   width: 100%;
   background: transparent;
   border: 0;
-  color: var(--text-primary);
+  border-bottom: 1px solid var(--nav-border);
+  color: var(--nav-ink);
   font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 600;
-  padding: 10px 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 11px 8px;
   cursor: pointer;
   text-align: left;
+  transition: color var(--transition-fast);
+}
+
+.mobile-services-group > .mobile-sub-toggle {
+  font-size: 1.125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 10px;
+}
+
+.mobile-sub-toggle:hover,
+.mobile-sub-toggle[aria-expanded="true"] {
+  color: var(--brand-blue);
 }
 
 .mobile-sub-list {
   display: none;
   flex-direction: column;
-  padding-left: 14px;
-  border-left: 1px solid var(--border-subtle);
-  margin: 4px 0 8px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(8, 123, 255, 0.25);
+  margin: 4px 0 8px 8px;
 }
 
 .mobile-sub-list.is-open {
@@ -2639,8 +2656,16 @@ a.details-link-chip:focus-visible {
 
 .mobile-sub-list a {
   font-size: 0.9rem;
-  padding: 6px 0;
-  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 8px 10px;
+  color: #334155;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.mobile-sub-list a:hover {
+  color: var(--brand-blue);
 }
 
 /* Sub-page service detail layout */
