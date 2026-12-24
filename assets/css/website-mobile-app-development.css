@@ -1,0 +1,138 @@
+.webdev-page {
+  --webdev-navy: #070b14;
+  --webdev-cyan: #00d2ff;
+  background: var(--webdev-navy);
+}
+
+.webdev-hero {
+  background: var(--webdev-navy);
+}
+
+.webdev-hero::before {
+  content: "";
+  position: absolute;
+  inset: var(--nav-height) 0 0;
+  background-image: linear-gradient(#3c67851c 1px, transparent 1px),
+    linear-gradient(90deg, #3c67851c 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(90deg, #000, #000 36%, transparent 56%);
+  pointer-events: none;
+}
+
+.webdev-hero .webdev-network {
+  background-image: none;
+}
+
+.webdev-hero h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+}
+
+.webdev-hero .webdev-tagline {
+  color: var(--cfi-ink);
+  margin-bottom: 8px;
+}
+
+.webdev-start.btn-primary {
+  color: var(--webdev-navy);
+  background: var(--webdev-cyan);
+  border-color: var(--webdev-cyan);
+}
+
+.webdev-start.btn-primary:hover {
+  background: #7beaff;
+}
+
+.webdev-explore {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  border-bottom: 0;
+}
+
+.webdev-hero .cfi-hero-copy {
+  max-width: min(51%, 620px);
+}
+
+.webdev-hero .cfi-hero-image {
+  display: block;
+  inset: var(--nav-height) 0 0 40%;
+  margin: 0;
+}
+
+.webdev-hero-image img {
+  display: block;
+  object-position: right center;
+  filter: brightness(.79) saturate(.84);
+}
+
+.webdev-hero-image::after {
+  background: linear-gradient(90deg, var(--webdev-navy), #070b1480 22%, transparent 52%),
+    linear-gradient(0deg, #070b14d9, transparent 24%);
+  pointer-events: none;
+}
+
+.webdev-page .cfi-evidence {
+  background: #0a121e;
+}
+
+.webdev-capabilities li {
+  padding: 5px 11px;
+  border-color: #263545;
+  border-radius: 6px;
+  background: var(--webdev-navy);
+}
+
+.webdev-capabilities li::before {
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  background: var(--webdev-cyan);
+}
+
+.webdev-section-nav,
+.webdev-credentials {
+  margin-top: 20px;
+}
+
+.webdev-page .toolkit-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.webdev-page .toolkit-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+.webdev-page .cfi-contact {
+  padding-top: clamp(12px, 3vw, 36px);
+}
+
+@media (max-width: 900px) {
+  .webdev-hero .cfi-hero-layout {
+    min-height: 0;
+    padding-block-end: 24px;
+  }
+
+  .webdev-hero .cfi-hero-copy {
+    max-width: 620px;
+  }
+
+  .webdev-hero .cfi-hero-image {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1356 / 770;
+    min-height: 224px;
+  }
+
+  .webdev-hero-image::after {
+    background: linear-gradient(180deg, var(--webdev-navy), transparent 24%),
+      linear-gradient(0deg, #070b14b3, transparent 22%);
+  }
+}
+
+@media (max-width: 760px) {
+  .webdev-hero h1 {
+    font-size: clamp(2.05rem, 6.9vw, 3.5rem);
+    letter-spacing: -.045em;
+  }
+}
