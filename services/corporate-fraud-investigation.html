@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../assets/css/shared.css?v=20261223a">
-  <link rel="stylesheet" href="../assets/css/corporate-fraud-investigation.css?v=6">
+  <link rel="stylesheet" href="../assets/css/corporate-fraud-investigation.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -245,56 +245,70 @@
         <div class="cfi-scope-intro">
           <h2 id="scope-title">What are you <em>investigating?</em></h2>
           <p>Choose the concern that best fits your case to see how we can help.</p>
-          <a class="cfi-link" href="#process">See how an investigation works <span aria-hidden="true">&darr;</span></a>
+          <nav class="cfi-section-nav" aria-label="On this page">
+            <a href="#process">Investigation process <span aria-hidden="true">&darr;</span></a>
+            <a href="#toolkit">Forensic toolkit <span aria-hidden="true">&darr;</span></a>
+            <a href="#why-fornsec">Why FORnSEC <span aria-hidden="true">&darr;</span></a>
+          </nav>
         </div>
         <div class="cfi-cases">
             <details class="cfi-case" id="data-theft" name="investigation-cases" open>
               <summary>
-                <span>Sensitive files may have left the company</span>
+                <span class="cfi-case-title">
+                  <span class="cfi-case-service">Data Theft Investigation</span>
+                  <span>Sensitive files may have left the company</span>
+                </span>
                 <span class="cfi-toggle" aria-hidden="true"></span>
               </summary>
               <div class="cfi-case-body">
-                <h3>Data Theft Investigation</h3>
                 <p>We review devices, USB activity, email and cloud logs to trace what was taken, who was involved, and when and how it happened. This includes intellectual property theft and files removed by departing employees or external actors.</p>
               </div>
             </details>
             <details class="cfi-case" id="employee-fraud" name="investigation-cases">
               <summary>
-                <span>Employee activity raises concerns</span>
+                <span class="cfi-case-title">
+                  <span class="cfi-case-service">Employee Fraud Investigation</span>
+                  <span>Employee activity raises concerns</span>
+                </span>
                 <span class="cfi-toggle" aria-hidden="true"></span>
               </summary>
               <div class="cfi-case-body">
-                <h3>Employee Fraud Investigation</h3>
                 <p>We reconstruct activity from mailboxes, chats and audit logs when there are signs of privilege abuse, payroll or vendor fraud, or collusion.</p>
               </div>
             </details>
             <details class="cfi-case" id="whistleblower" name="investigation-cases">
               <summary>
-                <span>Someone has reported misconduct</span>
+                <span class="cfi-case-title">
+                  <span class="cfi-case-service">Whistleblower Investigation</span>
+                  <span>Someone has reported misconduct</span>
+                </span>
                 <span class="cfi-toggle" aria-hidden="true"></span>
               </summary>
               <div class="cfi-case-body">
-                <h3>Whistleblower Investigation</h3>
                 <p>We gather digital evidence discreetly to assess the allegation while protecting the identity of the person who raised it.</p>
               </div>
             </details>
             <details class="cfi-case" id="fraud-pattern" name="investigation-cases">
               <summary>
-                <span>Suspicious transactions keep recurring</span>
+                <span class="cfi-case-title">
+                  <span class="cfi-case-service">Fraud Pattern Investigation</span>
+                  <span>Suspicious transactions keep recurring</span>
+                </span>
                 <span class="cfi-toggle" aria-hidden="true"></span>
               </summary>
               <div class="cfi-case-body">
-                <h3>Fraud Pattern Investigation</h3>
                 <p>We look for unusual patterns across transactions and users to identify activity that may be part of a repeated or systemic fraud scheme.</p>
               </div>
             </details>
             <details class="cfi-case" id="root-cause" name="investigation-cases">
               <summary>
-                <span>You need to know how the fraud happened</span>
+                <span class="cfi-case-title">
+                  <span class="cfi-case-service">Root Cause Analysis</span>
+                  <span>You need to know how the fraud happened</span>
+                </span>
                 <span class="cfi-toggle" aria-hidden="true"></span>
               </summary>
               <div class="cfi-case-body">
-                <h3>Root Cause Analysis</h3>
                 <p>We identify the controls and processes that failed, explain how those failures made the fraud possible, and recommend fixes.</p>
               </div>
             </details>
@@ -337,6 +351,84 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="cfi-section cfi-toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container">
+        <header class="cfi-support-heading">
+          <span class="section-tag"><span aria-hidden="true">⚡</span> Our Toolkit</span>
+          <h2 id="toolkit-title">Industry-Grade <em>Tools</em></h2>
+        </header>
+        <ul class="toolkit-grid" role="list">
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">🔍</span>
+            <span class="toolkit-name">EnCase Forensic</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">🛠️</span>
+            <span class="toolkit-name">FTK Toolkit</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">⚙️</span>
+            <span class="toolkit-name">Magnet AXIOM</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">💿</span>
+            <span class="toolkit-name">Autopsy</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">📡</span>
+            <span class="toolkit-name">Splunk</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">🔐</span>
+            <span class="toolkit-name">Cellebrite</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">🧬</span>
+            <span class="toolkit-name">Volatility</span>
+          </li>
+          <li class="toolkit-card">
+            <span class="toolkit-icon" aria-hidden="true">🖥️</span>
+            <span class="toolkit-name">OSForensics</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cfi-section cfi-why" id="why-fornsec" aria-labelledby="why-title">
+      <div class="container">
+        <header class="cfi-support-heading">
+          <span class="section-tag"><span aria-hidden="true">⚡</span> Why FORnSEC</span>
+          <h2 id="why-title">Why <em>Choose Us</em></h2>
+        </header>
+        <ul class="why-grid" role="list">
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Certified Forensic Professionals</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>8+ Years of Experience</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Confidential &amp; Independent Investigations</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Legally Defensible Evidence</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Proven Investigation Frameworks</strong>
+          </li>
+          <li class="why-item">
+            <span class="why-check" aria-hidden="true">✓</span>
+            <strong>Trusted by Corporate &amp; Legal Clients</strong>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -455,6 +547,6 @@
   </a>
 
   <script type="module" src="../assets/js/main.js?v=20261223a"></script>
-  <script type="module" src="../assets/js/corporate-fraud-investigation.js?v=2"></script>
+  <script type="module" src="../assets/js/corporate-fraud-investigation.js?v=3"></script>
 </body>
 </html>
