@@ -1,7 +1,7 @@
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const monospace = 'ui-monospace, Consolas, monospace';
 const repelRange = 140;
-const connectionRange = 160;
+const connectionRange = 165;
 
 const evidenceNodes = [
   { label: 'Devices', desktop: [.59, .15], mobile: [.08, .15] },
@@ -11,7 +11,7 @@ const evidenceNodes = [
   { label: 'Cloud Accounts', desktop: [.83, .55], mobile: [.07, .59] },
   { label: 'Chats', desktop: [.61, .70], mobile: [.62, .68] },
   { label: 'USB', desktop: [.92, .76], mobile: [.34, .83] },
-  { label: 'Audit Trail', desktop: [.75, .77], mobile: [.64, .89] },
+  { label: 'Audit Trail', desktop: [.70, .73], mobile: [.64, .89] },
 ];
 
 function createNode(baseX, baseY, phase, drift, visibility, label) {
@@ -24,7 +24,7 @@ function initializeNetwork(canvas) {
 
   const hero = canvas.closest('.cfi-hero');
   const artwork = hero.querySelector('.cfi-hero-image');
-  const pointer = { x: 0, y: 0, active: false };
+  const pointer = { x: 0, y: 0, clientX: 0, clientY: 0, active: false, inside: false };
   let width = 0;
   let height = 0;
   let nodes = [];
@@ -171,13 +171,27 @@ function initializeNetwork(canvas) {
     schedule();
   }
 
-  hero.addEventListener('mousemove', (event) => {
+  function updatePointerPosition() {
     const bounds = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - bounds.left;
-    pointer.y = event.clientY - bounds.top;
-    pointer.active = pointer.x >= 0 && pointer.x <= width && pointer.y >= 0 && pointer.y <= height;
+    pointer.x = pointer.clientX - bounds.left;
+    pointer.y = pointer.clientY - bounds.top;
+    pointer.active = pointer.inside && pointer.x >= 0 && pointer.x <= width &&
+      pointer.y >= 0 && pointer.y <= height;
+  }
+
+  hero.addEventListener('mousemove', (event) => {
+    pointer.clientX = event.clientX;
+    pointer.clientY = event.clientY;
+    pointer.inside = true;
+    updatePointerPosition();
   }, { passive: true });
-  hero.addEventListener('mouseleave', () => { pointer.active = false; });
+  hero.addEventListener('mouseleave', () => {
+    pointer.inside = false;
+    pointer.active = false;
+  });
+  window.addEventListener('scroll', () => {
+    if (pointer.inside) updatePointerPosition();
+  }, { passive: true });
 
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry]) => {
