@@ -254,18 +254,18 @@
   gap: 24px;
 }
 
-.compliance-grid > .compliance-card {
+.card.compliance-card {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.compliance-grid > .compliance-card > h3 {
+.card.compliance-card > h3 {
   margin: 14px 0 8px;
   font-size: 1.125rem;
 }
 
-.compliance-grid > .compliance-card > p {
+.card.compliance-card > p {
   font-size: 0.9375rem;
   color: var(--text-muted);
   margin-bottom: 16px;
@@ -273,21 +273,21 @@
 }
 
 /* "Learn more" button sits just above the request button, both pinned to the bottom */
-.compliance-grid > .compliance-card > .details-more-btn {
+.card.compliance-card > .details-more-btn {
   margin: 0 0 10px;
 }
 
-.compliance-grid .compliance-card-actions {
+.card.compliance-card .compliance-card-actions {
   display: flex;
 }
 
-.compliance-grid .compliance-card-actions > .btn {
+.card.compliance-card .compliance-card-actions > .btn {
   flex: 1 1 auto;
   justify-content: center;
 }
 
 /* WhatsApp is offered inside the popup; the card keeps one request button */
-.compliance-grid .compliance-card-actions > .btn-wa {
+.card.compliance-card .compliance-card-actions > .btn-wa {
   display: none;
 }
 
