@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC Solutions Pvt. Ltd. — Navigation Controller (navigation.js)
+   FORNSEC Solutions Pvt. Ltd. — Navigation Controller (navigation.js)
    ========================================================================== */
 
 export function initNavigation() {
