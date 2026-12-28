@@ -88,8 +88,7 @@
   background: var(--webdev-cyan);
 }
 
-.webdev-section-nav,
-.webdev-credentials {
+.webdev-section-nav {
   margin-top: 20px;
 }
 
