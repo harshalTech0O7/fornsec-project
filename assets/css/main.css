@@ -515,7 +515,12 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Three products in one row: badge above the title so nothing is squeezed */
+/* Four products in a balanced 2x2 grid */
+.grid-3.products-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
 .products-row .product-header {
   flex-direction: column-reverse;
   align-items: flex-start;

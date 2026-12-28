@@ -9,6 +9,7 @@ export function initNavigation() {
 
   // Highlight active navigation link based on current page filename
   const isServiceSubpage = window.location.pathname.includes('/services/');
+  const isProductSubpage = window.location.pathname.includes('/products/');
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
   const normalizedCurrent = currentFile === 'main.html' ? 'index.html' : currentFile;
 
@@ -16,7 +17,11 @@ export function initNavigation() {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('http')) return;
     const linkFile = href.split('#')[0].split('/').pop() || 'index.html';
-    if (linkFile === normalizedCurrent || (isServiceSubpage && linkFile === 'service.html' && link.classList.contains('nav-link'))) {
+    if (
+      linkFile === normalizedCurrent ||
+      (isServiceSubpage && linkFile === 'service.html' && link.classList.contains('nav-link')) ||
+      (isProductSubpage && linkFile === 'product.html' && link.classList.contains('nav-link'))
+    ) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     }
