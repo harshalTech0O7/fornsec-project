@@ -1,13 +1,13 @@
-/* Interactive Leaflet + OpenStreetMap controller for FORnSEC office locations */
+/* Interactive Leaflet + OpenStreetMap controller for FORNSEC office locations */
 const OFFICES = {
   nagpur: {
     coords: [21.1165, 79.0432],
-    title: 'FORnSEC Head Office — Nagpur',
+    title: 'FORNSEC Head Office — Nagpur',
     address: 'Indraprasth Society, Poonam Vihar, Plot No.117, Part-1, Swavalambi Nagar, Nagpur, Maharashtra 440022'
   },
   mumbai: {
     coords: [19.2314, 72.9718],
-    title: 'FORnSEC Corporate Office — Mumbai',
+    title: 'FORNSEC Corporate Office — Mumbai',
     address: 'Happy Valley, Manpada, Thane West Mumbai, Maharashtra, 400607'
   }
 };
