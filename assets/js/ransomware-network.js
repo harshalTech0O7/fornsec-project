@@ -12,7 +12,8 @@ const labels = [
 const repelRadius = 130;
 const connectionDistance = 150;
 const cursorDistance = 100;
-const calloutGap = 15;
+const calloutHeight = 18;
+const calloutPadding = 6;
 const litigationLabels = [
   { text: 'Chain of Custody', desktop: [.63, .57], mobile: [.10, .43] },
   { text: 'Hash Verification', desktop: [.80, .72], mobile: [.50, .72] },
@@ -22,13 +23,34 @@ const forensicLabels = [
   { text: 'Memory Dump', desktop: [.60, .43], mobile: [.07, .47] },
   { text: 'Packet Capture', desktop: [.72, .83], mobile: [.47, .93] },
 ];
+const darkWebLabels = [
+  { text: 'Exposed Credentials', mobile: [.15, .12] },
+  { text: 'Stealer Logs', mobile: [.67, .22] },
+  { text: 'Data Leaks', mobile: [.29, .33] },
+  { text: 'Ransomware Leak Sites', mobile: [.68, .44] },
+  { text: 'Threat Forums', mobile: [.18, .57] },
+  { text: 'Fake Domains', mobile: [.72, .68] },
+  { text: 'Impersonation', mobile: [.31, .80] },
+  { text: 'Verified Findings', mobile: [.62, .89] },
+];
+const dfirLabels = [
+  { text: 'Endpoints', mobile: [.16, .12] },
+  { text: 'Cloud Activity', mobile: [.66, .22] },
+  { text: 'Memory Capture', mobile: [.28, .33] },
+  { text: 'Disk Images', mobile: [.68, .44] },
+  { text: 'Network Logs', mobile: [.18, .56] },
+  { text: 'IOCs', mobile: [.72, .68] },
+  { text: 'Incident Timeline', mobile: [.30, .79] },
+  { text: 'Chain of Custody', mobile: [.62, .89] },
+];
 const labelPresets = {
+  dfir: dfirLabels,
+  'dark-web': darkWebLabels,
   litigation: litigationLabels,
   forensic: forensicLabels,
 };
 const tickDuration = 1000 / 60;
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const mobileLayout = window.matchMedia('(max-width: 760px)');
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 
 function reflectAxis(node, position, impulse, drift, min, max) {
@@ -46,14 +68,22 @@ function reflectAxis(node, position, impulse, drift, min, max) {
 function startNetwork(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const hero = canvas.closest('.cfi-hero');
-  const artwork = hero.querySelector('.cfi-hero-image');
+  const contained = canvas.hasAttribute('data-contained');
+  const showCallouts = !canvas.hasAttribute('data-hide-callouts');
+  const hero = contained ? canvas.parentElement : canvas.closest('.cfi-hero');
+  const artwork = contained ? null : hero.querySelector('.cfi-hero-image');
+  const stackWidth = canvas.dataset.stackWidth ?? 760;
+  const mobileLayout = window.matchMedia(`(max-width: ${stackWidth}px)`);
+  const calloutTopInset = Number(canvas.dataset.calloutTop ?? calloutHeight / 2 + 4);
   const evidenceLabels = labelPresets[canvas.dataset.callouts] ?? labels;
+  const calloutGap = calloutHeight + Number(canvas.dataset.calloutSpacing ?? 4);
   let width = 0;
   let height = 0;
   let nodes = [];
   let callouts = [];
   let calloutTop = 0;
+  let calloutBottom = 0;
+  let calloutLeft = 0;
   let frame = 0;
   let previousTime = 0;
   let visible = false;
@@ -120,8 +150,6 @@ function startNetwork(canvas) {
       }
     }
 
-    ctx.font = '11px monospace';
-    ctx.textBaseline = 'middle';
     for (const node of nodes) {
       ctx.globalAlpha = node.label ? .92 : node.visibility;
       ctx.fillStyle = node.label ? '#00d2ff' : '#385a75';
@@ -133,18 +161,17 @@ function startNetwork(canvas) {
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
     }
-    drawCallouts();
+    if (showCallouts) drawCallouts();
   }
 
   function drawCallouts() {
-    // Preserve a stable label order and reserve a full row for every label.
-    // A reverse pass keeps the last row inside the canvas after repulsion.
+    // Reserve a full row for every callout, even when repulsion brings nodes together.
     let nextY = calloutTop;
     for (const node of callouts) {
       node.labelY = Math.max(node.y, nextY);
       nextY = node.labelY + calloutGap;
     }
-    let maxY = height - 8;
+    let maxY = calloutBottom;
     for (let index = callouts.length - 1; index >= 0; index--) {
       const node = callouts[index];
       node.labelY = Math.min(node.labelY, maxY);
@@ -152,19 +179,22 @@ function startNetwork(canvas) {
     }
 
     for (const node of callouts) {
-      const labelWidth = ctx.measureText(node.label).width;
-      const right = node.homeX + 14 + labelWidth < width - 6;
-      const labelX = clamp(right ? node.x + 10 : node.x - labelWidth - 10, 4, width - labelWidth - 4);
+      const labelWidth = node.labelWidth;
+      const idealX = node.labelOnRight ? node.x + 11 : node.x - labelWidth - 11;
+      const labelX = clamp(idealX, calloutLeft, width - labelWidth - 5);
       const labelY = node.labelY;
-      if (Math.abs(labelY - node.y) > 5) {
-        ctx.lineWidth = 1;
-        line(node.x, node.y, right ? labelX - 3 : labelX + labelWidth + 3, labelY, .28);
-      }
-      ctx.strokeStyle = 'rgba(7, 11, 20, .9)';
-      ctx.lineWidth = 3;
-      ctx.strokeText(node.label, labelX, labelY);
-      ctx.fillStyle = node.glow > .3 ? '#e1faff' : '#a5c1d6';
-      ctx.fillText(node.label, labelX, labelY);
+      const labelEdgeX = clamp(node.x, labelX, labelX + labelWidth);
+      const labelEdgeY = contained ? clamp(node.y, labelY - calloutHeight / 2, labelY + calloutHeight / 2) : labelY;
+      ctx.lineWidth = 1;
+      line(node.x, node.y, labelEdgeX, labelEdgeY, .42);
+      ctx.beginPath();
+      ctx.roundRect(labelX, labelY - calloutHeight / 2, labelWidth, calloutHeight, 4);
+      ctx.fillStyle = 'rgba(7, 16, 30, .92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(91, 212, 244, .32)';
+      ctx.stroke();
+      ctx.fillStyle = node.glow > .3 ? '#e1faff' : '#bfdeeb';
+      ctx.fillText(node.label, labelX + calloutPadding, labelY);
     }
   }
 
@@ -207,23 +237,32 @@ function startNetwork(canvas) {
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.textBaseline = 'middle';
 
-    const compact = mobileLayout.matches;
-    const image = artwork.getBoundingClientRect();
-    const imageTop = compact ? Math.max(6, image.top - bounds.top) : 0;
-    const imageHeight = compact ? image.height : height;
-    calloutTop = Math.min(imageTop + 8, Math.max(8, height - 8 - (evidenceLabels.length - 1) * calloutGap));
+    const compact = contained || mobileLayout.matches;
+    const image = compact && artwork ? artwork.getBoundingClientRect() : bounds;
+    const imageTop = Math.max(0, image.top - bounds.top);
+    const imageHeight = image.height;
+    calloutLeft = compact ? 5 : width * .50;
+    calloutBottom = height - calloutHeight / 2 - 4;
+    calloutTop = Math.max(calloutHeight / 2 + 4,
+      Math.min(imageTop + calloutTopInset, calloutBottom - (evidenceLabels.length - 1) * calloutGap));
     nodes = evidenceLabels.map(({ text, desktop, mobile }, index) => {
       const [x, y] = compact ? mobile : desktop;
       const startX = x * width;
       const startY = imageTop + y * imageHeight;
       // Keep each label close to its evidence cluster as it drifts.
-      return createNode(startX, startY, index, {
+      const node = createNode(startX, startY, index, {
         left: Math.max(compact ? 8 : width * .50, startX - 58),
         right: Math.min(width - 9, startX + 58),
         top: Math.max(8, imageTop + 6, startY - 45),
         bottom: Math.min(height - 8, startY + 45),
       }, text);
+      node.labelWidth = Math.ceil(ctx.measureText(text).width) + calloutPadding * 2;
+      node.labelOnRight = startX + 11 + node.labelWidth < width - 5 ||
+        startX - 11 - node.labelWidth < calloutLeft;
+      return node;
     });
     callouts = nodes.slice().sort((first, second) => first.homeY - second.homeY);
 
@@ -254,13 +293,20 @@ function startNetwork(canvas) {
     mouse.y = insideBounds ? y : null;
   }
 
-  hero.addEventListener('mousemove', event => {
+  function trackPointer(event) {
     mouse.clientX = event.clientX;
     mouse.clientY = event.clientY;
     mouse.inside = true;
     locateMouse();
-  }, { passive: true });
-  hero.addEventListener('mouseleave', clearMouse);
+  }
+
+  hero.addEventListener('pointermove', trackPointer, { passive: true });
+  hero.addEventListener('pointerdown', trackPointer, { passive: true });
+  hero.addEventListener('pointerleave', clearMouse);
+  hero.addEventListener('pointercancel', clearMouse);
+  hero.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'mouse') clearMouse();
+  });
   window.addEventListener('scroll', locateMouse, { passive: true });
   window.addEventListener('blur', clearMouse);
   new ResizeObserver(resize).observe(canvas);

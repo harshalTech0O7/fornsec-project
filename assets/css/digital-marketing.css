@@ -1,0 +1,36 @@
+.marketing-case-scope {
+  max-width: 65ch;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--cfi-line);
+}
+
+.marketing-case-scope dt {
+  color: var(--cfi-ink);
+  font-weight: 700;
+}
+
+.marketing-case-scope dd {
+  margin: 0;
+}
+
+.marketing-case-scope dd + dt {
+  margin-top: 10px;
+}
+
+.marketing-page .marketing-network {
+  background-image: none;
+}
+
+.marketing-hero-tags {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.marketing-hero-tags .topic-hero-tag {
+  position: static;
+}

@@ -23,6 +23,14 @@
   margin: 0;
 }
 
+.cf-case-body .cf-case-description {
+  display: block;
+  padding-top: 14px;
+  border-top: 1px solid var(--cfi-line);
+}
+
+.cf-case-description dd + dt { margin-top: 10px; }
+
 .cf-case-body dl > div {
   padding: 11px 13px;
   border: 1px solid var(--cfi-line);

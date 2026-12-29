@@ -84,14 +84,14 @@ export function initForms() {
     const data = getData();
     const number = (form.dataset.whatsappNumber || '').replace(/\D/g, '');
     if (!number) {
-      status.textContent = 'The WhatsApp contact is unavailable. Please contact FORnSEC by email.';
+      status.textContent = 'The WhatsApp contact is unavailable. Please contact FORNSEC by email.';
       status.className = 'form-status form-status-error';
       status.hidden = false;
       return;
     }
 
     const message = [
-      `Hello FORnSEC! My name is ${data.firstName.trim()} ${data.lastName.trim()}.`,
+      `Hello FORNSEC! My name is ${data.firstName.trim()} ${data.lastName.trim()}.`,
       `Service: ${data.inquiryType}`,
       `Email: ${data.email.trim()}`,
       `Phone: ${data.phone.trim()}`,

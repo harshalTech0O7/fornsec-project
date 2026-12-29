@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC — "View more" details popup
+   FORNSEC — "View more" details popup
    A button with [data-details="<id>"] opens a popup showing a copy of the
    hidden element with that id (marked .details-source). The popup takes its
    label, title, accent colour and action buttons from the card the button

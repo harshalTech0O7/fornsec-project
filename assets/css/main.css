@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC Solutions Pvt. Ltd. — Homepage Styles (main.css)
+   FORNSEC Solutions Pvt. Ltd. — Homepage Styles (main.css)
    Applies to index.html and main.html
    ========================================================================== */
 
@@ -515,7 +515,12 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Three products in one row: badge above the title so nothing is squeezed */
+/* Four products in a balanced 2x2 grid */
+.grid-3.products-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
 .products-row .product-header {
   flex-direction: column-reverse;
   align-items: flex-start;
@@ -544,7 +549,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   WHY CHOOSE FORnSEC
+   WHY CHOOSE FORNSEC
    -------------------------------------------------------------------------- */
 .why-card {
   text-align: center;
@@ -650,8 +655,8 @@
 
 .client-logos-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
   margin-bottom: 36px;
 }
 

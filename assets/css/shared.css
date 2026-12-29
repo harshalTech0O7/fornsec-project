@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC Solutions Pvt. Ltd. — Complete Design System (shared.css)
+   FORNSEC Solutions Pvt. Ltd. — Complete Design System (shared.css)
    Derived from reference/Pvt Ltd..png & reference/forNsec screenshoot.png
    ========================================================================== */
 
@@ -1470,8 +1470,15 @@ html.motion-enabled .reveal {
   opacity: 0.6;
 }
 
-.footer-legal .footer-cookie-btn {
-  margin-left: auto;
+.footer-legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-inline-start: auto;
+}
+
+.footer-legal :is(.footer-profile-link, .footer-cookie-btn) {
   padding: 6px 14px;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
@@ -1479,7 +1486,7 @@ html.motion-enabled .reveal {
   color: var(--text-primary);
 }
 
-.footer-legal .footer-cookie-btn:hover {
+.footer-legal :is(.footer-profile-link, .footer-cookie-btn):hover {
   border-color: var(--brand-cyan-bright);
   background: rgba(0, 197, 232, 0.14);
 }
@@ -1493,8 +1500,8 @@ html.motion-enabled .reveal {
     width: 100%;
   }
 
-  .footer-legal .footer-cookie-btn {
-    margin-left: 0;
+  .footer-legal-actions {
+    margin-inline-start: 0;
   }
 }
 

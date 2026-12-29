@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC Solutions Pvt. Ltd. — Application Bootstrap (main.js)
+   FORNSEC Solutions Pvt. Ltd. — Application Bootstrap (main.js)
    ========================================================================== */
 
 import { initNavigation } from './navigation.js?v=20261216c';

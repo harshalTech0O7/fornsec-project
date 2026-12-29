@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC Solutions Pvt. Ltd. — Privacy & Cookie Consent Manager
+   FORNSEC Solutions Pvt. Ltd. — Privacy & Cookie Consent Manager
    --------------------------------------------------------------------------
    - Shows a consent card on the first visit (Accept All / Reject Optional /
      Customize).
@@ -174,7 +174,7 @@ function buildModal() {
         <button type="button" class="cookie-close" data-cookie-action="close" aria-label="Close cookie preferences">${CLOSE_ICON}</button>
       </div>
       <div class="cookie-modal-body">
-        <p class="cookie-text">Choose which cookies FORnSEC may use. Strictly necessary cookies are always on because
+        <p class="cookie-text">Choose which cookies FORNSEC may use. Strictly necessary cookies are always on because
           the website cannot work securely without them. You can change your choice at any time from
           <strong>Cookie Preferences</strong> in the website footer. Learn more in our
           <a href="${COOKIE_POLICY_URL}">Cookie Policy</a>.</p>

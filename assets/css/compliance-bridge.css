@@ -1,4 +1,70 @@
 /* ComplianceBridge landing page styles */
+
+.cfi-hero.cb-product-hero {
+  --cb-hero-glow-position: 69% 53%;
+  background: radial-gradient(ellipse 52% 70% at var(--cb-hero-glow-position),
+      #1d293d 40%, #111b2b 70%, #070b14 100%), #070b14;
+}
+
+.cfi-hero-layout.cb-hero-layout {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 3vw, 52px);
+}
+
+.cfi-hero-image.cb-hero-brand {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  width: min(100%, 620px);
+  margin: 0;
+  aspect-ratio: auto;
+  justify-self: center;
+  mix-blend-mode: lighten;
+}
+
+.cfi-hero-image.cb-hero-brand::after {
+  content: none;
+}
+
+.cb-logo-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 428 / 113;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  mask-composite: intersect;
+}
+
+.cb-hero-brand .cb-logo-crop img {
+  /* Display the logo region at x=730, y=32 in the original 1280px-wide screenshot. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * 1280 / 428);
+  max-width: none;
+  height: auto;
+  transform: translate(-57.03125%, -14.0969%);
+}
+
+@media (min-width: 901px) {
+  .cfi-hero-image.cb-hero-brand {
+    width: auto;
+    justify-self: stretch;
+    margin-inline-end: min(0px, calc((var(--container-max) - 100vw) / 2));
+  }
+}
+
+@media (max-width: 900px) {
+  .cfi-hero.cb-product-hero {
+    --cb-hero-glow-position: 50% 84%;
+  }
+
+  .cfi-hero-layout.cb-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 36px;
+  }
+}
+
 .cb-hero {
   min-height: min(680px, 100vh);
 }
@@ -147,16 +213,18 @@
 }
 
 .cb-framework-grid {
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .cb-framework-card {
-  min-height: 126px;
+  min-height: 68px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 22px;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
   background: linear-gradient(155deg, rgba(10, 31, 68, 0.82), rgba(4, 13, 31, 0.94));
 }
 
@@ -174,7 +242,27 @@
 }
 
 .cb-framework-card h3 {
-  font-size: 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .cb-framework-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cb-framework-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .cb-framework-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cb-workflow-grid {

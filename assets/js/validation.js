@@ -32,7 +32,7 @@ export function validateConsultationForm(data) {
     errors.inquiryType = 'Select a valid inquiry type.';
   }
 
-  if (!message) errors.message = 'Enter a message for the FORnSEC team.';
+  if (!message) errors.message = 'Enter a message for the FORNSEC team.';
   else if (message.length < 10) errors.message = 'Please add at least 10 characters to your message.';
   else if (message.length > 2000) errors.message = 'Message must be 2000 characters or fewer.';
 

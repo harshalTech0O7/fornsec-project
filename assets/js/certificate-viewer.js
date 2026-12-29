@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC — Certificate viewer popup
+   FORNSEC — Certificate viewer popup
    Any element with [data-certificate="<id>"] opens the matching certificate.
    ========================================================================== */
 
@@ -120,7 +120,7 @@ function show(id) {
   stage.classList.add('is-loading');
   img.onload = () => stage.classList.remove('is-loading');
   img.onerror = () => stage.classList.remove('is-loading');
-  img.alt = `${cert.title} certificate issued to FORnSEC Solutions Private Limited by ${cert.issuer}`;
+  img.alt = `${cert.title} certificate issued to FORNSEC Solutions Private Limited by ${cert.issuer}`;
   img.src = cert.image;
 
   el('.cert-open').href = cert.image;

@@ -1,0 +1,128 @@
+.investigation-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #071425;
+}
+
+.investigation-hero-layout {
+  display: grid;
+  align-items: center;
+  min-height: clamp(350px, 33vw, 510px);
+  padding-top: clamp(22px, 4vw, 52px);
+}
+
+.investigation-hero .breadcrumb,
+.investigation-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.investigation-hero-copy {
+  max-width: 53%;
+}
+
+.investigation-hero-copy em {
+  display: block;
+}
+
+.investigation-constellation {
+  position: absolute;
+  inset: var(--nav-height) 0 0 42%;
+  overflow: hidden;
+}
+
+.investigation-hero-image,
+.investigation-constellation::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.investigation-hero-image {
+  object-fit: cover;
+  object-position: 68% center;
+  animation: investigation-hero-drift 24s ease-in-out infinite alternate;
+}
+
+.investigation-constellation::after {
+  content: "";
+  background: linear-gradient(90deg, #071425, rgb(7 20 37 / 58%) 16%, transparent 47%),
+    linear-gradient(0deg, rgb(7 20 37 / 70%), transparent 30%);
+  pointer-events: none;
+}
+
+.investigation-constellation .cfi-network {
+  z-index: 1;
+  inset: 0;
+  height: 100%;
+  background-size: 40px 40px;
+}
+
+@keyframes investigation-hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+@media (max-width: 800px) {
+  .investigation-hero-layout {
+    gap: 26px;
+    min-height: 0;
+  }
+
+  .investigation-hero-copy {
+    max-width: none;
+  }
+
+  .investigation-constellation {
+    position: relative;
+    inset: auto;
+    min-height: clamp(300px, 62vw, 410px);
+    border-radius: 16px;
+  }
+
+  .investigation-constellation::after {
+    background: linear-gradient(0deg, rgb(7 20 37 / 65%), transparent 32%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .investigation-hero-image {
+    animation: none;
+  }
+}
+
+.investigation-toolkit .toolkit-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.investigation-toolkit .toolkit-card {
+  gap: clamp(12px, 2vw, 20px);
+  min-height: 100px;
+}
+
+.investigation-toolkit .toolkit-icon {
+  flex: 0 0 52px;
+  border: 1px solid rgb(86 209 245 / 30%);
+  border-radius: 13px;
+  color: #76e9ff;
+  background: linear-gradient(145deg, #173a56, #0b203d);
+}
+
+@media (max-width: 640px) {
+  .investigation-toolkit .toolkit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .investigation-toolkit .toolkit-card {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 112px;
+  }
+
+  .investigation-toolkit .toolkit-icon {
+    flex-basis: auto;
+    width: 44px;
+  }
+}

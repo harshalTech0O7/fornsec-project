@@ -1,4 +1,4 @@
-/* FORnSEC Clients page */
+/* FORNSEC Clients page */
 
 .clients-hero {
   position: relative;
@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 197, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(248, 249, 249, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 197, 232, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(to right, black, transparent 78%);
@@ -93,6 +93,10 @@
   margin-top: 30px;
 }
 
+.clients-hero-profile {
+  flex-basis: 100%;
+}
+
 .clients-visual {
   position: relative;
   border: 1px solid var(--border-medium);
@@ -165,8 +169,13 @@
 }
 
 @keyframes indiaRingSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .map-pin {
@@ -185,8 +194,17 @@
 }
 
 @keyframes mapPinPulse {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50% { opacity: 0.9; transform: scale(1.25); }
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
 }
 
 .pin-label {
@@ -751,6 +769,7 @@ html.logo-adapt .sector-logo img.is-ready {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 .sector-logo-original img {
   filter: url(#leixir-remove-black);
 }

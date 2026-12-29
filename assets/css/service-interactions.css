@@ -1,0 +1,96 @@
+.service-issues .cfi-ticker-track {
+  animation: none;
+}
+
+.service-issues .is-looping .cfi-ticker-track {
+  animation: cfi-ticker-scroll 43s linear infinite;
+}
+
+.service-issues .cfi-ticker.is-paused .cfi-ticker-track {
+  animation-play-state: paused;
+}
+
+.service-issues .cfi-ticker-window {
+  margin-inline-end: 50px;
+}
+
+.service-issues .cfi-ticker-group li {
+  padding: 0;
+}
+
+.service-issues .cfi-ticker-group button {
+  padding: 6px 14px;
+  border-radius: inherit;
+  font: inherit;
+  color: inherit;
+  white-space: inherit;
+  cursor: pointer;
+}
+
+.service-issues .cfi-ticker-group li:focus-within {
+  border-color: #00d2ff;
+  box-shadow: 0 0 12px #00d2ff45;
+}
+
+.service-issues .cfi-ticker button:focus-visible,
+.service-issue-status:focus-visible {
+  outline: 2px solid #00d2ff;
+  outline-offset: -2px;
+}
+
+.service-issues .cfi-ticker:has(:focus-visible) .cfi-ticker-window {
+  overflow-x: auto;
+  mask-image: none;
+}
+
+.service-issues .cfi-ticker:has(:focus-visible) .cfi-ticker-track {
+  animation: none;
+}
+
+.service-issues .cfi-ticker:has(:focus-visible) [aria-hidden="true"].cfi-ticker-group {
+  display: none;
+}
+
+.service-issue-status {
+  overflow-x: auto;
+  padding-block: 8px;
+  scrollbar-width: thin;
+  white-space: nowrap;
+  color: #afc5db;
+  font-size: .82rem;
+}
+
+.service-issue-status strong {
+  color: #83e8fa;
+}
+
+.service-spotlight :is(.cfi-case, .toolkit-card) {
+  position: relative;
+}
+
+.service-spotlight :is(.cfi-case, .toolkit-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: radial-gradient(155px circle at var(--spot-x, 50%) var(--spot-y, 0%), #00d2ff, transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.service-spotlight :is(.cfi-case, .toolkit-card):is(:hover, :focus-within)::after {
+  opacity: .88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-issues .is-looping .cfi-ticker-track {
+    animation: none;
+  }
+
+  .service-issues .cfi-ticker-window {
+    margin-inline-end: 0;
+  }
+}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORnSEC — Client Card Hover Message
+   FORNSEC — Client Card Hover Message
    Displays the organization name, City/Country, and Services Provided directly
    below the hovered or focused logo card without obscuring the logo itself.
    ========================================================================== */
