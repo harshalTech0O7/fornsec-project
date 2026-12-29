@@ -947,3 +947,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .hero-visual {
+    min-height: 290px;
+  }
+
+  .shield-stage {
+    width: min(260px, 100%);
+    height: 260px;
+  }
+
+  .orbit-ring-outer {
+    width: 248px;
+    height: 248px;
+  }
+
+  .orbit-ring-inner {
+    width: 192px;
+    height: 192px;
+  }
+
+  .shield-3d {
+    width: 162px;
+    height: 186px;
+  }
+
+  .float-chip {
+    font-size: 0.625rem;
+    padding: 6px 10px;
+  }
+
+  .client-logos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
