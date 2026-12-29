@@ -93,6 +93,10 @@
   margin-top: 30px;
 }
 
+.clients-hero-profile {
+  flex-basis: 100%;
+}
+
 .clients-visual {
   position: relative;
   border: 1px solid var(--border-medium);
