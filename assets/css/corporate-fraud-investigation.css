@@ -62,7 +62,9 @@
 .cfi-hero h1 em {
   display: block;
   background: linear-gradient(100deg, #61ecff, #298dff);
+  -webkit-background-clip: text;
   background-clip: text;
+  color: transparent;
   -webkit-text-fill-color: transparent;
 }
 

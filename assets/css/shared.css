@@ -524,6 +524,9 @@ p {
   display: none;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
@@ -1321,11 +1324,18 @@ html.motion-enabled .reveal {
     --nav-height: 72px;
   }
 
-  .nav-inner {
+  .nav-inner,
+  .container.nav-inner {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding: 0 16px;
+  }
+
+  .nav-logo,
+  .brand-logo {
+    max-width: calc(100% - 60px);
   }
 
   .nav-logo img,
