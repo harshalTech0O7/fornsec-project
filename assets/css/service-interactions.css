@@ -60,6 +60,13 @@
   font-size: .82rem;
 }
 
+@media (max-width: 640px) {
+  .service-issue-status {
+    white-space: normal;
+    line-height: 1.45;
+  }
+}
+
 .service-issue-status strong {
   color: #83e8fa;
 }

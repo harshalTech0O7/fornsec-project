@@ -50,7 +50,6 @@
   .cfi-hero-image.cb-hero-brand {
     width: auto;
     justify-self: stretch;
-    margin-inline-end: min(0px, calc((var(--container-max) - 100vw) / 2));
   }
 }
 
@@ -70,7 +69,7 @@
 }
 
 .cb-hero-grid {
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(32px, 5vw, 72px);
 }
 

@@ -511,7 +511,8 @@ a.domain-summary-card h2 {
   .domain-pill {
     padding: 9px 14px;
     font-size: 0.8125rem;
-    white-space: nowrap;
+    white-space: normal;
+    text-align: center;
   }
 }
 

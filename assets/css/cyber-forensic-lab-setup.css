@@ -45,6 +45,17 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 768px) {
+  .investigation-hero-copy .service-detail-title {
+    max-width: none;
+  }
+
+  .investigation-hero-copy .service-detail-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 480px) {
   .lab-tool-group .toolkit-card {
     gap: 8px;

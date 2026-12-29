@@ -976,6 +976,21 @@
   }
 }
 
+@media (max-width: 420px) {
+  .youtube-sidebar-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .youtube-sidebar-play {
+    display: none;
+  }
+
+  .youtube-sidebar-thumb {
+    width: 100%;
+  }
+}
+
 .publications-showcase {
   margin-top: 48px;
 }
@@ -1319,6 +1334,8 @@
 
   .btn-youtube {
     width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .youtube-playlist-bar {
