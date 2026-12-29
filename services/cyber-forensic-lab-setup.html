@@ -10,10 +10,10 @@
   <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/css/shared.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/shared.css?v=20261229c">
   <link rel="stylesheet" href="../assets/css/corporate-fraud-investigation.css?v=9">
   <link rel="stylesheet" href="../assets/css/investigation-detail.css?v=1">
-  <link rel="stylesheet" href="../assets/css/cyber-forensic-lab-setup.css?v=1">
+  <link rel="stylesheet" href="../assets/css/cyber-forensic-lab-setup.css?v=2">
 </head>
 
 <body>
@@ -187,8 +187,8 @@
             </div>
           </div>
           <div class="investigation-constellation" aria-hidden="true">
-            <img class="investigation-hero-image" src="../assets/images/cyber-forensic-lab-setup-photo.webp"
-              alt="" width="1448" height="1086" fetchpriority="high">
+            <img class="investigation-hero-image" src="../assets/images/cyber-forensic-lab-setup-photo.webp?v=2"
+              alt="" width="1265" height="701" fetchpriority="high">
             <canvas id="node-canvas" class="cfi-network" data-contained data-callout-spacing="7"></canvas>
           </div>
         </div>
@@ -377,56 +377,104 @@
         <header class="cfi-support-heading">
           <h2 id="toolkit-title">Industry-Grade <em>Tools</em></h2>
         </header>
-        <figure class="lab-toolkit-figure">
-          <img src="../assets/images/cyber-forensic-lab-setup-toolkit.webp" width="1536" height="1024"
-            alt="Cyber Forensic Toolkit infographic. The tool names are listed below." loading="lazy" decoding="async">
-          <figcaption>
-            <a class="cfi-link" href="../assets/images/cyber-forensic-lab-setup-toolkit.webp">View full-size toolkit</a>
-          </figcaption>
-        </figure>
-        <details class="cfi-case lab-toolkit-list">
-          <summary>
-            <strong>Read the toolkit list</strong>
-            <span class="cfi-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="cfi-case-body grid-2">
-            <div>
-              <h3>Named tools</h3>
-              <ul role="list">
-                  <li>EnCase Forensic</li>
-                  <li>Magnet AXIOM</li>
-                  <li>FTK Imager</li>
-                  <li>Logicube Falcon</li>
-                  <li>Tableau TX1</li>
-                  <li>Cellebrite UFED</li>
-                  <li>Oxygen Forensic</li>
-                  <li>X-Ways Forensics</li>
-                  <li>Autopsy</li>
-                  <li>Wireshark</li>
-                  <li>Maltego</li>
-                  <li>R-Studio</li>
-                  <li>HashMyFiles</li>
-                  <li>Recuva</li>
-                  <li>TestDisk &amp; PhotoRec</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Lab equipment</h3>
-              <ul role="list">
-                  <li>Forensic Write Blocker (Tableau T8u)</li>
-                  <li>Forensic Docking Station (Logicube)</li>
-                  <li>Portable Forensic Workstation</li>
-                  <li>Faraday Bag</li>
-                  <li>Anti-Static Bag</li>
-                  <li>SATA/IDE to USB Adapter</li>
-                  <li>External HDD Enclosure</li>
-                  <li>Memory Card Reader</li>
-                  <li>Evidence Bags &amp; Labels</li>
-                  <li>Precision Toolkit</li>
-              </ul>
-            </div>
-          </div>
-        </details>
+        <section class="lab-tool-group" aria-labelledby="lab-software-tools">
+          <h3 id="lab-software-tools">Software Tools</h3>
+          <ul class="toolkit-grid" role="list">
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🛡️</span>
+              <span class="toolkit-name">EnCase Forensic</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🧲</span>
+              <span class="toolkit-name">Magnet AXIOM</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">💠</span>
+              <span class="toolkit-name">FTK Imager</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🦅</span>
+              <span class="toolkit-name">Logicube Falcon</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🎛️</span>
+              <span class="toolkit-name">Tableau TX1</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">📱</span>
+              <span class="toolkit-name">Cellebrite UFED</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🌀</span>
+              <span class="toolkit-name">Oxygen Forensic</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">✖️</span>
+              <span class="toolkit-name">X-Ways Forensics</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🐕</span>
+              <span class="toolkit-name">Autopsy</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🦈</span>
+              <span class="toolkit-name">Wireshark</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🕸️</span>
+              <span class="toolkit-name">Maltego</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">♻️</span>
+              <span class="toolkit-name">R-Studio</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">#️⃣</span>
+              <span class="toolkit-name">HashMyFiles</span>
+            </li>
+          </ul>
+        </section>
+        <section class="lab-tool-group" aria-labelledby="lab-hardware-tools">
+          <h3 id="lab-hardware-tools">Hardware Tools</h3>
+          <ul class="toolkit-grid" role="list">
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🔒</span>
+              <span class="toolkit-name">Forensic Write Blocker (Tableau T8u)</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🗄️</span>
+              <span class="toolkit-name">Forensic Docking Station (Logicube)</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">💻</span>
+              <span class="toolkit-name">Portable Forensic Workstation</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">💼</span>
+              <span class="toolkit-name">Faraday Bag</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">👝</span>
+              <span class="toolkit-name">Anti-Static Bag</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🔌</span>
+              <span class="toolkit-name">SATA/IDE to USB Adapter</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">💾</span>
+              <span class="toolkit-name">External HDD Enclosure</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">💳</span>
+              <span class="toolkit-name">Memory Card Reader</span>
+            </li>
+            <li class="toolkit-card">
+              <span class="toolkit-icon" aria-hidden="true">🏷️</span>
+              <span class="toolkit-name">Evidence Bags &amp; Labels</span>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -521,7 +569,11 @@
         <a href="../privacy-policy.html">Data Privacy Policy</a>
         <span class="footer-legal-sep" aria-hidden="true"></span>
         <a href="../cookie-policy.html">Cookie Policy</a>
-        <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie Preferences</button>
+        <div class="footer-legal-actions">
+          <a class="footer-profile-link" href="../assets/documents/fornsec-corporate-profile.pdf" target="_blank" rel="noopener"
+            aria-label="Corporate Profile (PDF, opens in a new tab)">Corporate Profile</a>
+          <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie Preferences</button>
+        </div>
       </nav>
       <div class="footer-bottom">
         <p>&copy; 2027 <span class="text-cyan">FORNSEC Solutions Pvt. Ltd.</span> All rights reserved.</p>

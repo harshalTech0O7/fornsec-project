@@ -69,6 +69,7 @@ function startNetwork(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const contained = canvas.hasAttribute('data-contained');
+  const showCallouts = !canvas.hasAttribute('data-hide-callouts');
   const hero = contained ? canvas.parentElement : canvas.closest('.cfi-hero');
   const artwork = contained ? null : hero.querySelector('.cfi-hero-image');
   const stackWidth = canvas.dataset.stackWidth ?? 760;
@@ -160,7 +161,7 @@ function startNetwork(canvas) {
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
     }
-    drawCallouts();
+    if (showCallouts) drawCallouts();
   }
 
   function drawCallouts() {

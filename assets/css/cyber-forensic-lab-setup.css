@@ -2,29 +2,30 @@
   margin-bottom: 16px;
 }
 
-.lab-toolkit-figure {
-  margin-bottom: 20px;
+.lab-tool-group + .lab-tool-group {
+  margin-top: 32px;
 }
 
-.lab-toolkit-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--cfi-line);
-  border-radius: 14px;
+.lab-tool-group h3 {
+  margin-bottom: 14px;
 }
 
-.lab-toolkit-figure figcaption {
-  margin-top: 10px;
+.lab-tool-group .toolkit-icon {
+  display: grid;
+  flex: 0 0 32px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 8px;
+  background: #12344d;
 }
 
-.lab-toolkit-list .cfi-case-body > div {
-  padding-top: 14px;
-  border-top: 1px solid var(--cfi-line);
+.lab-tool-group .toolkit-name {
+  overflow-wrap: anywhere;
 }
 
-.lab-toolkit-list ul {
-  margin-top: 8px;
-  padding-inline-start: 1.25rem;
-  list-style: disc;
+@media (max-width: 480px) {
+  .lab-tool-group .toolkit-card {
+    gap: 8px;
+    padding: 10px;
+  }
 }
