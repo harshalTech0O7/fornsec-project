@@ -303,6 +303,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-width: 1024px) {
+  .cfi-scope-layout, .cfi-process-layout { grid-template-columns: 1fr; }
+  .cfi-scope-intro p { max-width: none; }
+}
+
 @media (max-width: 800px) {
   .cfi-scope-layout, .cfi-process-layout { grid-template-columns: 1fr; }
   .cfi-scope-intro p { max-width: none; }
@@ -311,11 +316,26 @@
 
 @media (max-width: 760px) {
   .cfi-hero-layout { min-height: 0; padding-block: 35px 0; }
-  .cfi-hero h1 { font-size: clamp(2.08rem, 7.1vw, 4.1rem); }
+  .cfi-hero h1 { font-size: clamp(2.08rem, 7.1vw, 4.1rem); overflow-wrap: break-word; }
   .cfi-hero-image { position: relative; inset: auto; aspect-ratio: 1.9; margin: 20px 0 0; }
   .cfi-hero-image img { object-position: 50% 56%; }
   .cfi-hero-image::after { background: linear-gradient(0deg, #070b14 0%, transparent 19%, transparent 78%, #070b14 100%); }
   .cfi-evidence .container { display: grid; }
+  .cfi-contact-panel .btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .cfi-hero h1 { font-size: clamp(1.72rem, 7vw, 2.35rem); line-height: 1.12; }
+  .cfi-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cfi-actions .btn { width: 100%; justify-content: center; }
+  .cfi-actions .cfi-link { align-self: flex-start; }
+  .cfi-case summary { padding: 15px 14px; font-size: 1.1rem; gap: 12px; }
+  .cfi-case-body { padding: 0 14px 18px; }
+  .cfi-steps li { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
+  .cfi-steps li > div { padding: 14px 14px; }
+  .cfi-step-number { width: 38px; font-size: 0.82rem; }
+  .cfi-toolkit .toolkit-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cfi-toolkit .toolkit-card { padding: 12px; gap: 10px; }
 }
 
 @media (min-width: 380px) and (max-width: 768px) {
