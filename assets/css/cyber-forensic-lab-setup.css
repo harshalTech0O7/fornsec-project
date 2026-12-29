@@ -1,0 +1,30 @@
+.lab-coverage .cfi-support-heading {
+  margin-bottom: 16px;
+}
+
+.lab-toolkit-figure {
+  margin-bottom: 20px;
+}
+
+.lab-toolkit-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cfi-line);
+  border-radius: 14px;
+}
+
+.lab-toolkit-figure figcaption {
+  margin-top: 10px;
+}
+
+.lab-toolkit-list .cfi-case-body > div {
+  padding-top: 14px;
+  border-top: 1px solid var(--cfi-line);
+}
+
+.lab-toolkit-list ul {
+  margin-top: 8px;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
