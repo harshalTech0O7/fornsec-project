@@ -1,8 +1,30 @@
+.investigation-hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.investigation-hero-copy .service-detail-title {
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  line-height: 1.08;
+  max-width: 14ch;
+  margin: 0 0 70px;
+}
+
+.investigation-hero-copy .service-detail-lead:empty {
+  display: none;
+}
+
+.investigation-hero-copy .service-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .lab-coverage .cfi-support-heading {
   margin-bottom: 16px;
 }
 
-.lab-tool-group + .lab-tool-group {
+.lab-tool-group+.lab-tool-group {
   margin-top: 32px;
 }
 

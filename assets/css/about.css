@@ -106,14 +106,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 176px;
+  min-height: 210px;
+  padding: 14px 18px;
   background: white;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .identity-mark img {
-  width: min(82%, 340px);
-  max-height: 132px;
+  width: 96%;
+  max-height: 182px;
   object-fit: contain;
 }
 
