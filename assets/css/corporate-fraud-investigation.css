@@ -12,6 +12,7 @@
 
 .cfi-hero {
   position: relative;
+  z-index: 20;
   isolation: isolate;
   padding: calc(var(--nav-height) + 24px) 0 0;
   background: #070b14;
@@ -30,7 +31,7 @@
   pointer-events: none;
 }
 
-.cfi-hero .breadcrumb, .cfi-hero-copy { position: relative; z-index: 1; }
+.cfi-hero-copy { position: relative; z-index: 1; }
 
 .cfi-hero-layout {
   display: grid;

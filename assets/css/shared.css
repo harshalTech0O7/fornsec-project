@@ -100,7 +100,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  scroll-padding-top: calc(var(--nav-height) + 56px);
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
@@ -243,19 +243,53 @@ p {
 }
 
 .breadcrumb {
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  z-index: 950;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  padding: 10px max(24px, calc((100% - var(--container-max)) / 2 + 24px));
+  background: rgba(4, 13, 31, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-heading);
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 24px;
+}
+
+main:has(.breadcrumb) {
+  padding-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    min-height: 36px;
+    padding: 8px 20px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+
+  .breadcrumb::-webkit-scrollbar {
+    display: none;
+  }
+
+  main:has(.breadcrumb) {
+    padding-top: 36px;
+  }
 }
 
 .breadcrumb a:hover {

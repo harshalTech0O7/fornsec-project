@@ -12,7 +12,6 @@
   padding-top: clamp(22px, 4vw, 52px);
 }
 
-.investigation-hero .breadcrumb,
 .investigation-hero-copy {
   position: relative;
   z-index: 1;
