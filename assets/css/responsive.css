@@ -1,0 +1,277 @@
+/* ==========================================================================
+   FORNSEC — Phone & tablet fixes (responsive.css)
+   Linked last, with media="(max-width: 1199px)", so laptop and desktop
+   layouts never use these rules.
+   ========================================================================== */
+
+/* ---------- Tablets and phones ---------- */
+.btn {
+  text-align: center;
+}
+
+/* Let the ticker description wrap instead of being cut off */
+.service-issue-status {
+  white-space: normal;
+  line-height: 1.45;
+}
+
+/* Comfortable touch targets */
+.footer-col-ul {
+  gap: 2px;
+}
+
+.footer-col-ul a {
+  padding: 7px 0;
+}
+
+.footer-legal a,
+.footer-legal button {
+  min-height: 40px;
+}
+
+.map-chip,
+.map-tab {
+  min-height: 38px;
+  padding-inline: 14px;
+}
+
+.ir-pill,
+.service-issues .cfi-ticker-group button {
+  min-height: 38px;
+}
+
+.product-header {
+  flex-wrap: wrap;
+}
+
+.product-detail-card .badge {
+  font-size: 0.6875rem;
+}
+
+/* ---------- Header: use the menu button before the links hit the logo ---------- */
+@media (max-width: 1024px) {
+  .nav-inner,
+  .container.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-links,
+  .nav-cta-desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Two-column tablet grids: no stray card beside an empty gap ---------- */
+@media (min-width: 769px) and (max-width: 1100px) {
+  #cyber-security .grid-3 > .service-detail-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 28px) / 2);
+    justify-self: center;
+  }
+
+  .data-protection-grid > .data-protection-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .grid-3.products-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn {
+    padding-inline: 18px;
+    letter-spacing: 0.04em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 360px) {
+  #cb-why-title {
+    font-size: 1.625rem;
+  }
+
+  .toolkit-card h3,
+  .process-card h3 {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Homepage shield: same graphic as laptop, all five labels ---------- */
+@media (max-width: 768px) {
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .shield-stage {
+    width: 380px;
+    height: 380px;
+  }
+
+  .orbit-ring-outer {
+    width: 370px;
+    height: 370px;
+  }
+
+  .orbit-ring-inner {
+    width: 292px;
+    height: 292px;
+  }
+
+  .shield-3d {
+    width: 240px;
+    height: 276px;
+  }
+
+  .float-chip {
+    white-space: nowrap;
+  }
+
+  .float-chip-1 {
+    top: 6px;
+    left: -34px;
+  }
+
+  .float-chip-2 {
+    bottom: 58px;
+    right: -34px;
+  }
+
+  .float-chip-3,
+  .float-chip-4,
+  .float-chip-5 {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .shield-stage {
+    width: min(100%, 380px);
+    height: 334px;
+  }
+
+  .orbit-ring-outer {
+    width: 260px;
+    height: 260px;
+  }
+
+  .orbit-ring-inner {
+    width: 208px;
+    height: 208px;
+  }
+
+  .shield-3d {
+    width: 162px;
+    height: 186px;
+  }
+
+  .float-chip {
+    padding: 6px 10px;
+    font-size: 0.625rem;
+  }
+
+  .float-chip-1 {
+    top: 0;
+    left: 0;
+  }
+
+  .float-chip-4 {
+    top: 40px;
+    right: 0;
+  }
+
+  .float-chip-3 {
+    bottom: 58px;
+    left: 0;
+  }
+
+  .float-chip-2 {
+    bottom: 58px;
+    right: 0;
+  }
+
+  .float-chip-5 {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html.motion-enabled .orbit-ring-outer {
+    animation: orbitSpin 24s linear infinite;
+  }
+
+  html.motion-enabled .orbit-ring-inner {
+    animation: orbitSpin 16s linear infinite reverse;
+  }
+
+  html.motion-enabled .shield-3d {
+    animation: shieldFloat 5s ease-in-out infinite;
+  }
+
+  html.motion-enabled .shield-trace-pulse {
+    animation: traceFlow 3.5s linear infinite;
+  }
+
+  html.motion-enabled .float-chip {
+    animation: chipBob 5.2s ease-in-out infinite;
+  }
+}
+
+/* ---------- Service pages: one full-width card per row on phones ---------- */
+@media (max-width: 640px) {
+  .toolkit-grid,
+  .cfi-toolkit .toolkit-grid,
+  .investigation-toolkit .toolkit-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .investigation-toolkit .toolkit-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .investigation-toolkit .toolkit-icon {
+    flex: 0 0 44px;
+  }
+}
+
+.toolkit-icon {
+  flex-shrink: 0;
+}
+
+.toolkit-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Round ticker button: show an icon, the word does not fit ---------- */
+#cfiTickerToggle {
+  font-size: 0;
+}
+
+#cfiTickerToggle::before {
+  content: 'Ⅱ';
+  font-size: 0.875rem;
+}
+
+.is-paused #cfiTickerToggle::before {
+  content: '▶';
+}

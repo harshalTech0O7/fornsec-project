@@ -498,3 +498,9 @@
 .product-detail-card .product-enquiry-bar > .btn:last-child:nth-child(2) {
   grid-column: 1 / -1;
 }
+
+/* Accent colour per product card (in CSS because the live security policy blocks inline styles) */
+.accent-orange { --accent: #FB923C; --accent-rgb: 251, 146, 60; }
+.accent-green { --accent: #4ADE80; --accent-rgb: 74, 222, 128; }
+.accent-cyan { --accent: #00D4FF; --accent-rgb: 0, 212, 255; }
+.accent-purple { --accent: #C084FC; --accent-rgb: 192, 132, 252; }

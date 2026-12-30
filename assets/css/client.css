@@ -773,3 +773,6 @@ html.logo-adapt .sector-logo img.is-ready {
 .sector-logo-original img {
   filter: url(#leixir-remove-black);
 }
+
+/* Hidden SVG that only holds the logo filter */
+.svg-filter-defs { position: absolute; pointer-events: none; }
