@@ -110,7 +110,7 @@ function initializeNetwork(canvas) {
       context.beginPath();
       context.arc(node.x, node.y, node.label ? 2.2 : 1.35, 0, Math.PI * 2);
       context.fill();
-      if (!node.label) continue;
+      if (!node.label || canvas.hasAttribute('data-hide-labels')) continue;
 
       const labelWidth = context.measureText(node.label).width;
       const labelX = Math.min(node.x + 8, width - labelWidth - 8);

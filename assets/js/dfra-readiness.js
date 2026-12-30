@@ -88,7 +88,7 @@
                 ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
                 ctx.fill();
 
-                if (a.label && width >= 640) {
+                if (a.label && width >= 640 && !canvas.hasAttribute('data-hide-labels')) {
                     ctx.font = '500 11px "Space Grotesk", system-ui, sans-serif';
                     ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
                     ctx.fillText(a.label, a.x + 7, a.y + 3);
