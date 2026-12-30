@@ -8,8 +8,8 @@
   "theme_color": "#00D4FF",
   "icons": [
     {
-      "src": "assets/images/fornsec-logo-optimized.png",
-      "sizes": "512x172",
+      "src": "assets/images/fornsec-brand-logo.png",
+      "sizes": "800x267",
       "type": "image/png",
       "purpose": "any"
     }
