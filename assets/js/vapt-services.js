@@ -105,7 +105,7 @@ function initializeNetwork(canvas) {
       context.arc(node.x, node.y, radius, 0, Math.PI * 2);
       context.fill();
 
-      if (!node.label) continue;
+      if (!node.label || canvas.hasAttribute('data-hide-labels')) continue;
       context.fillStyle = `rgba(155, 235, 255, ${0.8 + glow * 0.2})`;
       context.fillText(node.label, node.x + 9, node.y);
     }

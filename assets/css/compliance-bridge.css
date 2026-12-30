@@ -47,7 +47,12 @@
 }
 
 @media (min-width: 901px) {
+  .cfi-hero.cb-product-hero {
+    --cb-hero-glow-position: 69% 33%;
+  }
+
   .cfi-hero-image.cb-hero-brand {
+    top: -175px;
     width: auto;
     justify-self: stretch;
   }
