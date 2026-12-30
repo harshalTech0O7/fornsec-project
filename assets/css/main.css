@@ -248,23 +248,43 @@
 }
 
 .float-chip-1 {
-  top: 22px;
-  left: -10px;
+  top: 6px;
+  left: -34px;
   animation: chipBob 4.6s ease-in-out infinite;
 }
 
 .float-chip-2 {
-  bottom: 36px;
-  right: -12px;
+  bottom: 58px;
+  right: -34px;
   animation: chipBob 5.4s ease-in-out infinite reverse;
 }
 
 .float-chip-3 {
-  bottom: 18px;
-  left: 8px;
-  color: var(--text-primary);
-  border-color: rgba(8, 123, 255, 0.4);
+  bottom: 58px;
+  left: -38px;
+  color: var(--brand-cyan-bright);
+  border-color: var(--border-medium);
   animation: chipBob 6s ease-in-out infinite;
+}
+
+.float-chip-4 {
+  top: 34px;
+  right: -34px;
+  color: var(--brand-cyan-bright);
+  border-color: var(--border-medium);
+  animation: chipBob 5.2s ease-in-out infinite reverse;
+}
+
+.float-chip-5 {
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  white-space: nowrap;
+  color: var(--brand-cyan-bright);
+  border-color: var(--border-medium);
+  animation: chipBob 5.8s ease-in-out infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -899,16 +919,18 @@
   }
 
   .float-chip-1 {
-    top: 8px;
+    top: 4px;
     left: 0;
   }
 
   .float-chip-2 {
-    bottom: 16px;
+    bottom: 12px;
     right: 0;
   }
 
-  .float-chip-3 {
+  .float-chip-3,
+  .float-chip-4,
+  .float-chip-5 {
     display: none;
   }
 

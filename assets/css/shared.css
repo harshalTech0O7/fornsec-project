@@ -3,7 +3,7 @@
    Derived from reference/Pvt Ltd..png & reference/forNsec screenshoot.png
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 /* --------------------------------------------------------------------------
    0. REUSABLE CSS VARIABLES (DESIGN TOKENS)
@@ -66,9 +66,9 @@
   --danger-bg: rgba(239, 68, 68, 0.12);
 
   /* Typography Families & Scale */
-  --font-display: 'Orbitron', sans-serif;
-  --font-heading: 'Rajdhani', sans-serif;
-  --font-body: 'Inter', 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Layout & Spacing */
   --container-max: 1280px;
