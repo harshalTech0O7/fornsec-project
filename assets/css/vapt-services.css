@@ -260,3 +260,35 @@
     justify-self: start;
   }
 }
+
+/* Numbered scope accordion badges (matching Compliance/Forensic pages) */
+.cfi-case summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.cfi-case .cfi-toggle {
+  width: 32px;
+}
+
+.ri-case-number {
+  align-self: start;
+  margin-top: 2px;
+  padding: 5px 7px;
+  border: 1px solid var(--cfi-line);
+  border-radius: 6px;
+  background: #081628;
+  color: #77ddf2;
+  font: 600 .74rem/1.4 ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 420px) {
+  .cfi-case summary {
+    gap: 9px;
+  }
+
+  .cfi-case .cfi-toggle {
+    width: 27px;
+    height: 27px;
+  }
+}

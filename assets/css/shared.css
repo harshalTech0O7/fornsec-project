@@ -756,9 +756,9 @@ body.nav-menu-open {
   width: 204px;
   max-width: 100%;
   height: auto;
-  padding: 5px 8px;
+  padding: 0;
   border-radius: 8px;
-  background: var(--white);
+  background: transparent;
 }
 
 .footer-logo--boxed {

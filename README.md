@@ -1,6 +1,6 @@
 # FORnSEC Solutions Pvt. Ltd. — Website Redesign
 
-Static multi-page website for **FORnSEC Solutions Pvt. Ltd.** (`https://fornsec.in/`).
+Static multi-page website for **FORnSEC Solutions Pvt. Ltd.** (`https://www.fornsec.in/`).
 
 ## Structure
 
@@ -12,5 +12,5 @@ Static multi-page website for **FORnSEC Solutions Pvt. Ltd.** (`https://fornsec.
 
 ## SEO Canonical Strategy
 
-- `index.html` is the primary canonical homepage (`https://fornsec.in/`).
-- `main.html` includes `<link rel="canonical" href="https://fornsec.in/">` and `<meta name="robots" content="noindex, follow">` to prevent duplicate content indexing while keeping `main.html` accessible.
+- `index.html` is the primary canonical homepage (`https://www.fornsec.in/`).
+- `main.html` includes `<link rel="canonical" href="https://www.fornsec.in/">` and `<meta name="robots" content="noindex, follow">` to prevent duplicate content indexing while keeping `main.html` accessible.

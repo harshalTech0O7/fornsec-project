@@ -1,11 +1,11 @@
 # FORnSEC Solutions Pvt. Ltd. — Website Content & Audit Report
 
 **Source Inspected:**
-- Live Website: `https://fornsec.in/` (Single-file React 18 + Tailwind CSS + Babel JSX application, ~538.9 KB HTML with embedded JSON-LD `LocalBusiness` schema)
+- Live Website: `https://www.fornsec.in/` (Single-file React 18 + Tailwind CSS + Babel JSX application, ~538.9 KB HTML with embedded JSON-LD `LocalBusiness` schema)
 - Reference Logo: [Pvt Ltd..png](file:///c:/Users/harsh/Desktop/fornsec-redising/reference/Pvt%20Ltd..png) (2048 × 688 px)
 - Reference Homepage Screenshot: [forNsec screenshoot.png](file:///c:/Users/harsh/Desktop/fornsec-redising/reference/forNsec%20screenshoot.png) (1754 × 865 px)
 
-> **Scope Note:** All facts, counts, services, products, books, URLs, and contact details below are strictly verified from `https://fornsec.in/` and the two reference images. No clients, certifications, products, statistics, or testimonials have been invented.
+> **Scope Note:** All facts, counts, services, products, books, URLs, and contact details below are strictly verified from `https://www.fornsec.in/` and the two reference images. No clients, certifications, products, statistics, or testimonials have been invented.
 
 ---
 
@@ -13,10 +13,10 @@
 
 - **Primary Reference:** [Pvt Ltd..png](file:///c:/Users/harsh/Desktop/fornsec-redising/reference/Pvt%20Ltd..png)
 - **Live Site Usage:**
-  - Navbar (light frosted header): `https://fornsec.in/wp-content/uploads/elementor/thumbs/fornsec-logo-light.png` (`height: 60px`)
-  - Footer (dark navy background): `https://fornsec.in/wp-content/uploads/elementor/thumbs/fornsec-logo-dark.png` (`height: 85px`)
-  - JSON-LD `logo`: `https://fornsec.in/wp-content/uploads/elementor/thumbs/Fornsec-Logo_new-removebg-preview-qakk26px5j9y818otgexb15fj3yctdqoo8rhpwm4os.png`
-  - Favicon / App Icon: `https://fornsec.in/wp-content/uploads/2022/01/cropped-cropped-Logo-1-1-270x270.png`
+  - Navbar (light frosted header): `https://www.fornsec.in/wp-content/uploads/elementor/thumbs/fornsec-logo-light.png` (`height: 60px`)
+  - Footer (dark navy background): `https://www.fornsec.in/wp-content/uploads/elementor/thumbs/fornsec-logo-dark.png` (`height: 85px`)
+  - JSON-LD `logo`: `https://www.fornsec.in/wp-content/uploads/elementor/thumbs/Fornsec-Logo_new-removebg-preview-qakk26px5j9y818otgexb15fj3yctdqoo8rhpwm4os.png`
+  - Favicon / App Icon: `https://www.fornsec.in/wp-content/uploads/2022/01/cropped-cropped-Logo-1-1-270x270.png`
 - **Visual Anatomy:**
   - **Wordmark:** `FOR` + `[Shield Emblem with "N"]` + `SEC` (forming `FORnSEC`), with `SOLUTIONS Pvt Ltd.` stacked beneath `SEC`.
   - **Typography:** Futuristic, wide geometric sans-serif for `FOR` and `SEC` (notably a 3-bar segmented `E`), paired with a clean serif/semi-serif `SOLUTIONS` and sans-serif `Pvt Ltd.` in dark slate charcoal (`#4E5658`).
@@ -176,7 +176,7 @@ Each service detail page includes: Breadcrumb, Hero with quick stats & cert chip
 ## 9. Client Information
 
 - **Headline:** `Trusted by Government & Enterprise` — *"Honored to serve distinguished law enforcement agencies, government bodies, and corporate clients across India."*
-- **Client Logos Array (`TRUSTED_LOGOS`):** 28 image paths (`https://fornsec.in/clients/1.png` through `28.png` / `.jpg`).
+- **Client Logos Array (`TRUSTED_LOGOS`):** 28 image paths (`https://www.fornsec.in/clients/1.png` through `28.png` / `.jpg`).
 - **Audit Note:** None of the 28 entries include `alt` text or organization names in the source code, and the `onError` fallback attempts to read `logo.alt` (which is `undefined`). During the redesign, client names/alt-texts should be supplied by FORnSEC or verified from the actual `clients/*.png` image files before rendering text fallbacks.
 
 ---
@@ -186,7 +186,7 @@ Each service detail page includes: Breadcrumb, Hero with quick stats & cert chip
 - **Address:** `Plot No.106, Poonam Vihar Part-1, Indraprastha Society, Swavalambi Nagar, Nagpur - 440022, Maharashtra, India`
 - **Phone / WhatsApp:** `+91-9923452012` (Customer Service / Primary), `+91-9021039722` (Sales / WhatsApp CTA `9021039722`)
 - **Email:** `info@fornsec.in`
-- **Website:** `https://fornsec.in/` (`www.fornsec.in`)
+- **Website:** `https://www.fornsec.in/` (`www.fornsec.in`)
 - **Languages (JSON-LD):** English, Hindi, Marathi
 - **Business Hours (Note inconsistency on existing site):**
   - JSON-LD & WhatsApp Panel: `Mon – Sat: 09:00 AM – 07:00 PM IST`
